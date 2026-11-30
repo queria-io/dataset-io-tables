@@ -6,6 +6,6 @@ from read_json(
     format = 'newline_delimited',
     columns = {
         file: 'varchar', url: 'varchar', page_url: 'varchar', sha256: 'varchar', bytes: 'bigint',
-        media_type: 'varchar', retrieved_at: 'varchar', etag: 'varchar', last_modified: 'varchar'
+        media_type: 'varchar', retrieved_at: 'varchar', etag: 'varchar', last_modified: 'varchar', asset_sha256: 'varchar'
     }
 )

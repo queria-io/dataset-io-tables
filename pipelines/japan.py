@@ -17,6 +17,7 @@ e-Stat と総務省のサイトが配る Excel は、表ごとに見出しの行
 
 各行に、読んだファイルの sha256 (source_sha256)・シート名 (source_sheet)・Excel の行番号 (source_row) を付ける。
 取得には shared.fetch.fetch_file を使い、取得の記録を source_file.ndjson に書く。
+経済産業省のサイトにだけあるファイルは、このデータセットのアセットから読む (pipelines/assets.py)。
 
 出力:
   data/japan/tables.csv          1 行 = 1 表
@@ -35,6 +36,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from pipelines.assets import fetch_asset, held
 from shared.fetch import fetch_file, replacing, write_atomic
 
 logger = logging.getLogger("pipelines")
@@ -42,6 +44,7 @@ logger = logging.getLogger("pipelines")
 USER_AGENT = "dataset-io-tables (+https://github.com/queria-io/dataset-io-tables)"
 OUTPUT_DIR = Path("data/japan")
 CACHE_DIR = Path("data/raw")
+HELD = held()
 ESTAT = "https://www.e-stat.go.jp/stat-search/file-download?statInfId={}&fileKind=0"
 
 
@@ -83,9 +86,8 @@ def extended(base: int, files: dict[int, dict[str, str]]) -> list[Source]:
     ]
 
 
+# 経産省のサイトはプログラムからの取得を拒むので、ここのファイルはアセットから読む (pipelines/assets.py)
 METI = "https://www.meti.go.jp/statistics/tyo/"
-# 経産省のサイトはプログラムからの取得を拒むので、同じパスで R2 に置いた写しから取る
-METI_MIRROR = "https://assets.queria.io/sources/io_tables/meti/"
 
 
 def meti(base: int, small: str, large: str, files: dict[int, tuple[str, str, str, str]], simple: bool = False) -> list[Source]:
@@ -345,11 +347,13 @@ def read_book(source: Source, previous: dict[str, dict], records: dict[str, dict
     """Excel を取得して読み、(シート名 → シート, ファイルの sha256) を返す。取得の記録を records に入れる。
     手元にファイルがあり、ETag・Last-Modified が前回から変わっていなければ取得しない。"""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    url = source.url
     path = CACHE_DIR / source.file_id
-    url = source.url.replace(METI, METI_MIRROR)
-    if url not in records:
+    if url in HELD:
+        path, records[url] = fetch_asset(url, HELD[url])
+    elif url not in records:
         logger.info("  %s", url)
-        records[url] = fetch_file(url, path, previous=previous.get(url), user_agent=USER_AGENT, timeout=300)
+        records[url] = {**fetch_file(url, path, previous=previous.get(url), user_agent=USER_AGENT, timeout=300), "asset_sha256": None}
     return pd.read_excel(path, sheet_name=None, header=None, dtype=object), records[url]["sha256"]
 
 

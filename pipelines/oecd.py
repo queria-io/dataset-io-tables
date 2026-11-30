@@ -10,40 +10,34 @@ ICIO は 81 の国・地域 (80 か国と Rest of the World) × 50 産業の国�
   - value_added_multiplier: 付加価値率 × L の列和 (全世界の付加価値誘発)。domestic_ は同じ国の行だけの和
   逆行列そのものは 1 年 4,050 × 4,050 で大きいので収録しない
 
-入力: 年範囲ごとの zip (1995-2000_SML.zip など) と ReadMe。OECD の配布物と同じものを R2 に置いて取る
+入力: 年範囲ごとの zip (1995-2000_SML.zip など) と ReadMe。OECD の配布物をそのままアセットにしたものを読む
 出力: data/oecd/{areas,industries,tables}.csv、data/oecd/{transactions,multipliers}/<year>.parquet、
-      data/oecd/source_file.ndjson (取得したファイルの記録。分割して置いたファイルは、分割ファイルごとの行と
-      つないだ zip の行 (url は NULL) を書く。表の行はつないだ zip の sha256 を指す)
+      data/oecd/source_file.ndjson (読んだファイルの記録)
 """
 
 import csv
-import hashlib
 import json
 import logging
 import re
 import zipfile
-from datetime import UTC, datetime
 from pathlib import Path
 
 import duckdb
 import numpy as np
 import pandas as pd
 
-from shared.fetch import fetch_file, replacing, write_atomic
+from pipelines.assets import fetch_asset, held
+from shared.fetch import replacing, write_atomic
 
 logger = logging.getLogger("pipelines")
 
 EDITION = 2025
 BASE_URL = f"https://webfs-sti.oecd.org/files/STI-PIE/ICIO/{EDITION}/"
-# OECD の配布サーバーはブラウザ以外からの取得を拒むので、同じファイル名で R2 に置いた写しから取る
-MIRROR_URL = f"https://assets.queria.io/sources/io_tables/oecd/{EDITION}/"
+# OECD の配布サーバーはブラウザ以外からの取得を拒むので、配布物はアセットから読む (pipelines/assets.py)
 ARCHIVES = ["1995-2000_SML.zip", "2001-2005_SML.zip", "2006-2010_SML.zip", "2011-2015_SML.zip", "2016-2022_SML.zip"]
-# 1 回のアップロードに収まらない大きさのファイルは、split で分けた .part00, .part01, … として置いている
-PARTS = {"2016-2022_SML.zip": 3}
 README = "ReadMe_ICIO_small.xlsx"
+HELD = held()
 PAGE_URL = "https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html"
-USER_AGENT = "dataset-io-tables (+https://github.com/queria-io/dataset-io-tables)"
-CACHE_DIR = Path("data/raw/oecd")
 OUTPUT_DIR = Path("data/oecd")
 FINAL_DEMAND = {
     "HFCE": "家計最終消費支出",
@@ -55,45 +49,11 @@ FINAL_DEMAND = {
 }
 
 
-def fetch_parts(name: str, path: Path) -> list[dict]:
-    """ファイルを取得する。分割して置いたファイルは順に取ってつなぐ。取得の記録を返す。"""
-    if name not in PARTS:
-        logger.info("  %s", MIRROR_URL + name)
-        return [{"file": name, "page_url": PAGE_URL, **fetch_file(MIRROR_URL + name, path, user_agent=USER_AGENT, timeout=600)}]
-    part = path.with_name(path.name + ".fetching")
-    records = []
-    joined_hash = hashlib.sha256()
-    with replacing(path) as partial, partial.open("wb") as joined:
-        for i in range(PARTS[name]):
-            url = f"{MIRROR_URL}{name}.part{i:02d}"
-            logger.info("  %s", url)
-            records.append({"file": f"{name}.part{i:02d}", "page_url": PAGE_URL, **fetch_file(url, part, user_agent=USER_AGENT, timeout=600)})
-            with part.open("rb") as handle:
-                while block := handle.read(1 << 20):
-                    joined.write(block)
-                    joined_hash.update(block)
-            part.unlink()
-    retrieved_at = datetime.now(UTC).isoformat(timespec="seconds")
-    joined = {"url": None, "sha256": joined_hash.hexdigest(), "bytes": path.stat().st_size, "media_type": "application/zip", "retrieved_at": retrieved_at, "etag": None, "last_modified": None}
-    return [*records, {"file": name, "page_url": PAGE_URL, **joined}]
-
-
-def read_records(path: Path) -> dict[str, list[dict]]:
-    """前回の取得の記録を、ファイル名 (分割したものはつないだ名前) ごとに読む。"""
-    out: dict[str, list[dict]] = {}
-    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
-    for record in map(json.loads, lines):
-        out.setdefault(record["file"].split(".part")[0], []).append(record)
-    return out
-
-
-def cached(name: str, records: dict[str, list[dict]]) -> tuple[Path, str]:
-    """ファイルのパスと sha256 を返す。手元にあって取得の記録もあるファイルは取得しない。"""
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    path = CACHE_DIR / name
-    if not (path.exists() and name in records):
-        records[name] = fetch_parts(name, path)
-    return path, records[name][-1]["sha256"]
+def cached(name: str, records: dict[str, dict]) -> tuple[Path, str]:
+    """アセットにしたファイルのパスと sha256 を返す。取得の記録を records に入れる。"""
+    path, record = fetch_asset(BASE_URL + name, HELD[BASE_URL + name])
+    records[name] = {"file": name, "page_url": PAGE_URL, **record}
+    return path, record["sha256"]
 
 
 def read_readme(path: Path) -> tuple[list[dict], list[dict]]:
@@ -200,7 +160,7 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 
 def download_oecd(output_dir: Path = OUTPUT_DIR) -> None:
     records_path = output_dir / "source_file.ndjson"
-    records = read_records(records_path)
+    records: dict[str, dict] = {}
     readme, readme_sha256 = cached(README, records)
     areas, industries = read_readme(readme)
     write_csv(output_dir / "areas.csv", [{**a, "source_sha256": readme_sha256} for a in areas])
@@ -217,5 +177,5 @@ def download_oecd(output_dir: Path = OUTPUT_DIR) -> None:
         tables.append({"year": year, "edition": EDITION, "source_url": BASE_URL + archive, "source_file": name, "source_sha256": sha256})
         logger.info("  %d: transactions %d", year, len(transactions))
     write_csv(output_dir / "tables.csv", tables)
-    lines = "".join(json.dumps(r, ensure_ascii=False) + "\n" for name in sorted(records) for r in records[name])
+    lines = "".join(json.dumps(records[name], ensure_ascii=False) + "\n" for name in sorted(records))
     write_atomic(records_path, lines.encode("utf-8"))

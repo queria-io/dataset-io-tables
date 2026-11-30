@@ -4,14 +4,12 @@ description: |-
   oecd スキーマのテーブルを作った元のファイル（ICIO の zip と ReadMe）の一覧です。1 行が 1 つのファイルで、取得した URL・掲載ページ・取得日時と、ファイルの sha256 を持ちます。
 
   - tables・transactions・multipliers の source_sha256 は年の zip、areas・industries の source_sha256 は ReadMe の sha256 を指します
-  - 1 回でアップロードできない大きさの zip は分割したファイル（.part00 など）として置いているので、分割ファイルごとの行と、つないだ zip の行（url は NULL）があります
-  - ファイル本体は保存していません。url から取得できます
+  - OECD の配布サーバーはプログラムからの取得を受け付けないため、ファイル本体をこのデータセットのアセットとして保存しています。asset_sha256 の列からファイルを取得できます
 primary_key: [file]
 sources: [inter-country-input-output-tables]
 columns:
   - name: url
     title: ファイルの URL
-    description: 分割ファイルをつないだ zip は NULL
   - name: page_url
     title: 掲載ページの URL
   - name: sha256
@@ -29,5 +27,9 @@ columns:
   - name: last_modified
     title: Last-Modified
     description: 取得したときの応答の Last-Modified ヘッダー。無ければ NULL
+  - name: asset_sha256
+    title: 保存したファイル
+    description: アセットとして保存したファイルの sha256
+    asset: true
   - name: file
     title: ファイル名

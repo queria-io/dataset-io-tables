@@ -15,7 +15,15 @@
 
 `oecd` スキーマは、OECD の [Inter-Country Input-Output (ICIO) Tables](https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html) 2025 年版（small version）から作っています。[OECD の利用条件](https://www.oecd.org/en/about/terms-conditions.html)に従い、商用を含めて利用できます。使うときは「OECD (2025), Inter-Country Input-Output Database, http://oe.cd/icio」と出典を書いてください。
 
-経済産業省のサイトと OECD の配布サーバーは自動の取得を受け付けないため、配布されているファイルをそのまま `https://assets.queria.io/sources/io_tables/` に置き、ビルドはそこから取得しています（パスとファイル名は出典と同じです。1 回でアップロードできない大きさの ICIO の zip は、分割した `.part00` などのファイルとして置いています）。
+経済産業省のサイトと OECD の配布サーバーは自動の取得を受け付けないため、配布されているファイルをそのままこのデータセットのアセットとして保存し、ビルドはそこから取得しています。どのファイルを保存しているかは `japan.source_file` と `oecd.source_file` の `asset_sha256` 列で確認でき、ファイルは `https://data.queria.io/datasets/queria/io_tables/assets/<sha256>` から取得できます。
+
+### アセットにするファイルを追加する
+
+1. 配布元のページからブラウザでファイルをダウンロードする
+2. `shasum -a 256 <ファイル>` で sha256 を計算し、`data/assets/<sha256>.<拡張子>` に置く
+3. `pipelines/assets.csv` に、配布元の URL・sha256・ダウンロードした日時（UTC）の行を追加し、`pipelines/japan.py` か `pipelines/oecd.py` にそのファイルを読む設定を追加する
+4. 手元で `FDL_TOKEN=<データセットに書き込めるトークン> scripts/build.sh` を実行する。`fdl push` がリポジトリに無いファイルをアップロードする
+5. 変更を PR にしてマージする。以後のビルドはアップロードしたファイルをリポジトリから取得する
 
 ## 収録範囲
 
