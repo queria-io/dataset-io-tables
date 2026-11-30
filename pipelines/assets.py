@@ -9,7 +9,7 @@
   fdl push がリポジトリに無いものだけをアップロードする
 - 手元に無いファイルは <FDL_REMOTE>assets/<sha256> から取得し、sha256 を確認してから使う
 
-新しいファイルを入れる手順は README.md の「元のファイル」にある。
+新しいファイルを入れる手順は README.md の「アセットにするファイルを追加する」にある。
 """
 
 import csv
@@ -55,13 +55,18 @@ def fetch_asset(url: str, row: dict) -> tuple[Path, dict]:
     """アセットにしたファイルのパスと source_file の 1 行を返す。手元に無ければリポジトリから取得する。"""
     sha256 = row["sha256"]
     path = asset_path(url, sha256)
-    if not path.exists():
+    downloaded = not path.exists()
+    if downloaded:
         source = f"{REMOTE.rstrip('/')}/assets/{sha256}"
         logger.info("  %s", source)
+        # scripts/build.sh を通さない実行 (Build のワークフロー) では data/assets がまだ無い
+        path.parent.mkdir(parents=True, exist_ok=True)
         download(source, path, user_agent=USER_AGENT, timeout=600)
     if sha256_of(path) != sha256:
-        path.unlink()
-        raise SystemExit(f"{url}: assets/{sha256} の中身が sha256 と合わない")
+        # 手で置いたファイルは消さない (ブラウザでダウンロードし直すのは手間がかかる)
+        if downloaded:
+            path.unlink()
+        raise SystemExit(f"{url}: {path} の中身が sha256 と合わない")
     record = {
         "url": url,
         "sha256": sha256,
