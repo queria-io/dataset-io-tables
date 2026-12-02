@@ -3,6 +3,10 @@ name: Apply
 on:
   push:
     branches: [main]
+    # API (worker/) だけの変更ではデータセットを作り直さない
+    paths-ignore:
+      - "worker/**"
+      - ".github/workflows/worker.yml"
   # 産業連関表は5年ごとに出る。定期実行はせず、新しい表を足すときに手で回す
   workflow_dispatch:
 

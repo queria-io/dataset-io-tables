@@ -4,6 +4,9 @@ name: Build
 # Sync より先に気づくため
 on:
   pull_request:
+    paths-ignore:
+      - "worker/**"
+      - ".github/workflows/worker.yml"
   workflow_dispatch:
 
 jobs:
