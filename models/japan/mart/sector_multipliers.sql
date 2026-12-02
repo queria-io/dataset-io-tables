@@ -12,6 +12,9 @@ select
     source.import_coefficient,
     source.value_added_ratio,
     source.output_multiplier,
-    source.value_added_multiplier
+    source.value_added_multiplier,
+    source.compensation_ratio,
+    source.household_consumption_share
 from source
 join {{ ref('stg_sectors') }} as s on s.table_id = source.table_id and s.side = 'col' and s.code = source.code
+order by source.table_id, s.position

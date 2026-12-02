@@ -12,7 +12,10 @@
     総務省が「逆行列係数表 [I-(I-M)A]-1」として公表しているのと同じ型
   - closed: (I - A)^-1。輸入を考えない型
 - 部門ごとの値: 国内生産額・輸入係数・粗付加価値率と、open の逆行列から求めた生産誘発係数
-  (列和) と粗付加価値誘発係数 (粗付加価値率 × 逆行列 の列和)
+  (列和) と粗付加価値誘発係数 (粗付加価値率 × 逆行列 の列和)。経済波及効果の 2 次波及に使う
+  雇用者所得率 (雇用者所得 ÷ 国内生産額) と民間消費支出の構成比 (内生部門の民間消費支出 ÷ その合計) も出す。
+  雇用者所得の行が無い古い表は「賃金・俸給」の行、民間消費支出の列が無い表は「家計消費支出」の列を使い、
+  どちらも無い表は空にする
 
 入力: data/japan/{tables,sectors,transactions}.csv
 出力: data/japan/{input_coefficients,leontief_inverse,sector_multipliers}.csv
@@ -88,6 +91,11 @@ def derive_table(table: dict, sectors: list[dict], cells: dict[tuple[str, str], 
         demand = np.array([get(r, endo_total) + sum(get(r, c) for c in domestic_final) - (get(r, adjustment) if adjustment else 0) for r in endo])
         m = np.where(demand != 0, -np.array([sum(get(r, c) for c in imports) for r in endo]) / demand, 0.0)
         va_ratio = np.where(x > 0, np.array([get(va_total, c) for c in endo]) / x, 0.0)
+        compensation_row = next((row_names[n] for n in ("雇用者所得", "賃金・俸給") if n in row_names), None)
+        compensation = np.where(x > 0, np.array([get(compensation_row, c) for c in endo]) / x, 0.0) if compensation_row else None
+        consumption_col = next((col_names[n] for n in ("民間消費支出", "家計消費支出") if n in col_names), None)
+        consumption = np.array([get(r, consumption_col) for r in endo]) if consumption_col else None
+        consumption_share = consumption / consumption.sum() if consumption is not None and consumption.sum() > 0 else None
 
     eye = np.eye(n)
     open_inv = np.linalg.inv(eye - (eye - np.diag(m)) @ a)
@@ -115,6 +123,8 @@ def derive_table(table: dict, sectors: list[dict], cells: dict[tuple[str, str], 
             "value_added_ratio": round(float(va_ratio[j]), 10),
             "output_multiplier": round(float(open_inv[:, j].sum()), 10),
             "value_added_multiplier": round(float(va_ratio @ open_inv[:, j]), 10),
+            "compensation_ratio": "" if compensation is None else round(float(compensation[j]), 10),
+            "household_consumption_share": "" if consumption_share is None else round(float(consumption_share[j]), 10),
         }
         for j, c in enumerate(endo)
     ]
