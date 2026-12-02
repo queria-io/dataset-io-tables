@@ -16,5 +16,6 @@ describe("buildModel", () => {
 
   it("逆行列係数が欠けた表は読めないものとして止める", () => {
     expect(() => buildModel(model.sectors, [])).toThrow(Unavailable);
+    expect(() => buildModel([], [])).toThrow(Unavailable);
   });
 });

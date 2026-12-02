@@ -4,6 +4,7 @@ import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { cacheApiFooterCache } from "@queria-io/fdl-js";
 import type { Context } from "hono";
 import { cors } from "hono/cors";
+import { HTTPException } from "hono/http-exception";
 
 import { impact, ImpactError } from "./impact";
 import { checkKey, type KeyService } from "./keys";
@@ -19,7 +20,6 @@ export type Env = {
 };
 
 const API_VERSION = "0.1.0";
-const DATASET = "queria/io_tables";
 const RATE_LIMIT =
   "無料のキーは 1 分に 300 回・1 日 5 万回、Pro のキーは 1 分に 3,000 回、キーなしは IP アドレスごとに 1 分に 10 回・1 日 100 回まで";
 
@@ -54,8 +54,8 @@ const ATTRIBUTION: Record<string, string> = {
   extended: "経済産業省「延長産業連関表」を加工して作成",
 };
 
-const sourceOf = (version: string, tables: readonly TableInfo[]) => ({
-  dataset: DATASET,
+const sourceOf = (dataset: string, version: string, tables: readonly TableInfo[]) => ({
+  dataset,
   version,
   attribution: [...new Set(tables.map((t) => ATTRIBUTION[t.kind]).filter((a) => a !== undefined))],
 });
@@ -100,6 +100,13 @@ export const makeApp = (load: Load) => {
 
   app.onError((err, c) => {
     if (err instanceof ImpactError) return fail(c, "invalid_request", err.message);
+    // 本文が JSON として読めない (400)・Content-Type が JSON でない (415) などは Hono が投げる
+    if (err instanceof HTTPException && err.status < 500)
+      return fail(
+        c,
+        "invalid_request",
+        "本文は Content-Type: application/json の JSON で送ってください",
+      );
     console.error(err);
     if (err instanceof Unavailable) return fail(c, "internal", "データを読めません");
     return fail(c, "internal", "サーバーで問題が起きました");
@@ -222,7 +229,7 @@ export const makeApp = (load: Load) => {
     const tables = (await d.tables()).filter(
       (t) => (kind === undefined || t.kind === kind) && (year === undefined || t.year === year),
     );
-    return c.json({ tables, source: sourceOf(d.version, tables) }, 200, {
+    return c.json({ tables, source: sourceOf(c.env.DATASET, d.version, tables) }, 200, {
       "Cache-Control": "public, max-age=3600",
     });
   });
@@ -268,7 +275,7 @@ export const makeApp = (load: Load) => {
       {
         table: found.table,
         sectors: found.model.sectors,
-        source: sourceOf(d.version, [found.table]),
+        source: sourceOf(c.env.DATASET, d.version, [found.table]),
       },
       200,
       { "Cache-Control": "public, max-age=3600" },
@@ -298,6 +305,7 @@ export const makeApp = (load: Load) => {
     ].join("\n\n"),
     request: {
       body: {
+        required: true,
         content: {
           "application/json": {
             schema: z
@@ -381,7 +389,7 @@ export const makeApp = (load: Load) => {
       { consumptionRate: body.consumption_rate, domestic: body.domestic },
     );
     return c.json(
-      { table: found.table, ...result, source: sourceOf(d.version, [found.table]) },
+      { table: found.table, ...result, source: sourceOf(c.env.DATASET, d.version, [found.table]) },
       200,
       { "Cache-Control": "no-store" },
     );

@@ -62,7 +62,10 @@ const once = <K, T>(open: (key: K) => Promise<T>, max = Infinity): ((key: K) => 
     const value = open(key);
     kept.set(key, value);
     if (kept.size > max) kept.delete(kept.keys().next().value as K);
-    value.catch(() => kept.delete(key));
+    // 追い出したあとに失敗したものが、同じ鍵で開き直したものを消さないようにする
+    value.catch(() => {
+      if (kept.get(key) === value) kept.delete(key);
+    });
     return value;
   };
 };
@@ -103,13 +106,14 @@ export const toSector = (r: Record<string, unknown>): Sector => ({
 
 /**
  * 部門と逆行列係数の行からモデルを作る。部門の並びは sectors の順 (データセットでは表の中の順)。
- * 逆行列係数が全部そろわない表は作らない
+ * 部門が無い表と、逆行列係数が全部そろわない表は作らない
  */
 export const buildModel = (
   sectors: Sector[],
   inverse: { row_code: string; col_code: string; open: number }[],
 ): Model => {
   const n = sectors.length;
+  if (n === 0) throw new Unavailable("部門ごとの係数が無い");
   const index = new Map(sectors.map((s, i) => [s.code, i]));
   const m = new Float64Array(n * n);
   for (const r of inverse) {
@@ -134,13 +138,22 @@ export const openData = (store: Store, v: Version, cache?: FooterCache): Data =>
   });
   const where = async (table: string, tableId: string) =>
     (await Promise.all((await files(table)).map((f) => readWhere(f, "table_id", tableId)))).flat();
-  const tables = once(async (_: null) =>
-    (await Promise.all((await files(TABLES.tables)).map((f) => readRows(f))))
+  // 係数を計算した表 (sector_multipliers に行のある表) だけを返す。行と列の国内生産額が合わない表は
+  // japan.tables にあっても係数が無い (pipelines/derive.py)
+  const tables = once(async (): Promise<TableInfo[]> => {
+    const [rows, computed] = await Promise.all([
+      files(TABLES.tables).then((fs) => Promise.all(fs.map((f) => readRows(f)))),
+      files(TABLES.multipliers).then((fs) =>
+        Promise.all(fs.map((f) => readRows(f, { columns: ["table_id"] }))),
+      ),
+    ]);
+    const ids = new Set(computed.flat().map((r) => String(r.table_id)));
+    return rows
       .flat()
-      .filter((r) => r.sector_count !== null && r.price_basis === "producer")
+      .filter((r) => ids.has(String(r.table_id)) && r.price_basis === "producer")
       .map(toTableInfo)
-      .sort((a, b) => a.table_id.localeCompare(b.table_id)),
-  );
+      .sort((a, b) => a.table_id.localeCompare(b.table_id));
+  });
   // 190 部門の表で逆行列係数は 36,100 個 (Float64Array で 290 KB)。isolate に 20 表まで覚える
   const model = once(async (tableId: string): Promise<Model | null> => {
     const known = (await tables(null)).find((t) => t.table_id === tableId);

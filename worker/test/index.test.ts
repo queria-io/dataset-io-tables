@@ -22,7 +22,7 @@ const app = makeApp(async () => ({
   tables: async () => [TABLE],
   model: async (id) => (id === TABLE.table_id ? model : null),
 }));
-const env = { DATASET: "" };
+const env = { DATASET: "queria/io_tables" };
 const get = (path: string) => app.request(path, {}, env);
 const post = (path: string, body: unknown) =>
   app.request(
@@ -82,5 +82,12 @@ describe("API", () => {
     const bad = await post("/v1/impact", { table_id: "national_2020_2", demand: [] });
     expect(bad.status).toBe(400);
     expect((await get("/v1/impact")).status).toBe(405);
+    const malformed = await app.request(
+      "/v1/impact",
+      { method: "POST", body: "{", headers: { "Content-Type": "application/json" } },
+      env,
+    );
+    expect(malformed.status).toBe(400);
+    expect((await app.request("/v1/impact", { method: "POST" }, env)).status).toBe(400);
   });
 });
