@@ -2,6 +2,8 @@ $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 部門ごとの誘発係数
 description: |-
   部門ごとの国内生産額・輸入係数・粗付加価値率と、逆行列係数（[I-(I-M)A]^-1 型）から計算した誘発係数です。1 行が 1 表の 1 部門です。
+
+  - 経済波及効果の 2 次波及（雇用者所得の増加から消費が増え、さらに生産が増える分）に使う雇用者所得率と民間消費支出の構成比も収録しています
 primary_key: [table_id, code]
 columns:
   - name: table_id
@@ -26,5 +28,11 @@ columns:
   - name: value_added_multiplier
     title: 粗付加価値誘発係数
     description: この部門の最終需要が 1 単位増えたときの全部門の粗付加価値の増加
+  - name: compensation_ratio
+    title: 雇用者所得率
+    description: 雇用者所得 ÷ 国内生産額。雇用者所得の行が無い古い表は「賃金・俸給」の行で計算し、どちらも無い表は NULL。経済波及効果の 2 次波及に使います
+  - name: household_consumption_share
+    title: 民間消費支出の構成比
+    description: この部門の民間消費支出 ÷ 内生部門の民間消費支出の合計。表ごとに合計すると 1 です。民間消費支出の列が無い表は「家計消費支出」の列で計算し、どちらも無い表は NULL
 metrics:
   - {name: output, agg: sum, expr: output}

@@ -50,7 +50,7 @@
 | `japan.transactions` | 取引基本表の値。1 行が 1 表の (行部門, 列部門) 1 つ。単位は百万円 |
 | `japan.input_coefficients` | 投入係数 |
 | `japan.leontief_inverse` | 逆行列係数。`open` が [I-(I-M)A]^-1 型、`closed` が (I-A)^-1 型 |
-| `japan.sector_multipliers` | 部門ごとの国内生産額・輸入係数・粗付加価値率・生産誘発係数・粗付加価値誘発係数 |
+| `japan.sector_multipliers` | 部門ごとの国内生産額・輸入係数・粗付加価値率・生産誘発係数・粗付加価値誘発係数と、経済波及効果の 2 次波及に使う雇用者所得率・民間消費支出の構成比 |
 | `oecd.tables` | ICIO の年の一覧 |
 | `oecd.areas` / `oecd.industries` / `oecd.final_demand_items` | 国・地域、産業、最終需要の項目 |
 | `oecd.transactions` | ICIO の取引額。1 行が 1 年の (行, 列) 1 つ。単位は百万米ドル |
@@ -113,6 +113,10 @@ WHERE year = 2022 AND col_area = 'JPN' AND row_area <> 'JPN'
 GROUP BY a.name
 ORDER BY million_usd DESC;
 ```
+
+## 経済波及効果 API
+
+`worker/` は、このデータセットの逆行列係数と部門ごとの係数から経済波及効果（直接効果・1 次波及効果・2 次波及効果）を計算する API です。使い方と計算方法は [worker/README.md](worker/README.md) にあります。
 
 ## 注意
 

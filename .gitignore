@@ -25,3 +25,7 @@ data/
 
 # 共通のスクリプト (git clone https://github.com/queria-io/dataset-shared.git shared)
 shared/
+
+# Worker (worker/)
+node_modules/
+.wrangler/
