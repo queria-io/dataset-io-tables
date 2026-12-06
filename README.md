@@ -118,6 +118,10 @@ ORDER BY million_usd DESC;
 
 `worker/` は、このデータセットの逆行列係数と部門ごとの係数から経済波及効果（直接効果・1 次波及効果・2 次波及効果）を計算する API です。使い方と計算方法は [worker/README.md](worker/README.md) にあります。
 
+### セルフホスト
+
+自分の Cloudflare アカウントの Worker として、同じ API を動かせます。手順は [worker/README.md のセルフホスト](worker/README.md#セルフホスト) にあります。
+
 ## 注意
 
 - 部門のコードは表ごとに違います。年をまたいで比べるときは接続表を使うか、部門名で確認してください
