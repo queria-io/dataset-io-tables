@@ -31,7 +31,7 @@ curl -X POST "https://economic-impact.queria.io/v1/impact?key=$KEY" \
 
 ## セルフホスト
 
-自分の Cloudflare アカウントの Worker として、同じ API を動かせます。産業連関表は自分の R2 バケットに写して読みます。写すのは更新のときだけで、API を呼ぶたびに data.queria.io を読むことはありません。Node.js と pnpm を使います。
+自分の Cloudflare アカウントの Worker として、同じ API を動かせます。産業連関表は自分の R2 バケットに写して読みます。写すのは更新のときだけで、API を呼ぶたびに data.queria.io を読むことはありません。Node.js・pnpm・[uv](https://docs.astral.sh/uv/) を使います。
 
 ```bash
 cd worker
@@ -57,7 +57,7 @@ pnpm self-host
 
 `https://economic-impact.<アカウントのサブドメイン>.workers.dev` で API が動きます。設定は [`wrangler.self-host.jsonc`](wrangler.self-host.jsonc) にあります。
 
-- `pnpm mirror` は [`fdl-js mirror`](https://github.com/queria-io/fdl-js#copying-a-dataset-to-your-own-bucket) で、`https://data.queria.io/datasets/queria/io_tables/` の今のバージョンを `s3://io-tables-data/datasets/queria/io_tables/` に写します。data.queria.io への要求は 1 分に 200 回までに間引くので、トークンなしの上限（IP アドレスごとに 1 分 300 回）の中で写せます。バケット名を変えるときは `R2_BUCKET` に入れ、`wrangler.self-host.jsonc` の `bucket_name` も合わせます
+- `pnpm mirror` は [`fdl mirror`](https://fdl.queria.io/reference/cli#fdl-mirror) で、`https://data.queria.io/datasets/queria/io_tables/` の今のバージョンを `s3://io-tables-data/datasets/queria/io_tables/` に写します。data.queria.io への要求は 1 分に 200 回までに間引くので、トークンなしの上限（IP アドレスごとに 1 分 300 回）の中で写せます。バケット名を変えるときは `R2_BUCKET` に入れ、`wrangler.self-host.jsonc` の `bucket_name` も合わせます
 - Queria の表は更新されます。追従するのは必要なときだけで構いません。追従するときは `pnpm mirror` をもう一度実行します。写してあるファイルは飛ばすので、新しいファイルだけが写ります。`pnpm mirror --prune` で、今のバージョンが使わない古いファイルをバケットから消せます
 - データの更新を引き受ける代わりに、API の呼び出しに Queria への依存も料金もありません
 - API キーの照合と回数の上限は付けていません。外に公開するときは、Cloudflare の WAF のレート制限などで上限をかけます
