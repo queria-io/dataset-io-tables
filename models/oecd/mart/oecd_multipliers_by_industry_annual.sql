@@ -1,7 +1,5 @@
 {# ICIO の国×産業ごとの誘発係数。 #}
 
-{{ config(alias='multipliers') }}
-
 select
     m.year,
     m.area,

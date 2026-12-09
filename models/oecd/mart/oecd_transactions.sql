@@ -1,7 +1,5 @@
 {# ICIO の取引額。 #}
 
-{{ config(alias='transactions') }}
-
 select
     r.year,
     r.row_area,

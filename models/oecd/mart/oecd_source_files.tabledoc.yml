@@ -3,12 +3,12 @@ title: 元のファイル
 description: |-
   oecd スキーマのテーブルを作った元のファイル（ICIO の zip と ReadMe）の一覧です。1 行が 1 つのファイルで、取得した URL・掲載ページ・取得日時と、ファイルの sha256 を持ちます。
 
-  - tables・transactions・multipliers の source_sha256 は年の zip、areas・industries の source_sha256 は ReadMe の sha256 を指します
+  - tables・transactions・multipliers_by_industry_annual の source_sha256 は年の zip、areas・industries の source_sha256 は ReadMe の sha256 を指します
   - OECD の配布サーバーはプログラムからの取得を受け付けないため、ファイル本体をこのデータセットのアセットとして保存しています。asset_sha256 の列からファイルを取得できます
 primary_key: [file]
 sources: [inter-country-input-output-tables]
 columns:
-  - name: url
+  - name: source_url
     title: ファイルの URL
   - name: page_url
     title: 掲載ページの URL

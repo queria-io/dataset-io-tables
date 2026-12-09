@@ -4,10 +4,10 @@ description: |-
   tables・sectors・transactions を作った元のファイル（産業連関表の Excel）の一覧です。1 行が 1 つのファイルで、取得した URL・取得日時と、ファイルの sha256 を持ちます。
 
   - tables・sectors・transactions の source_sha256 がこのテーブルの sha256 を指します
-  - 経済産業省のサイトにだけあるファイルは、プログラムから取得できないため、本体をこのデータセットのアセットとして保存しています。asset_sha256 の列からファイルを取得できます。ほかのファイルは本体を保存していないので、url から取得してください
+  - 経済産業省のサイトにだけあるファイルは、プログラムから取得できないため、本体をこのデータセットのアセットとして保存しています。asset_sha256 の列からファイルを取得できます。ほかのファイルは本体を保存していないので、source_url から取得してください
 primary_key: [sha256]
 columns:
-  - name: url
+  - name: source_url
     title: ファイルの URL
   - name: page_url
     title: 掲載ページの URL
