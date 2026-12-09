@@ -1,12 +1,21 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: io_tables
-title: 産業連関表
-description: |-
-  日本の産業連関表（1995・2000・2005・2011・2015・2020 年）、接続産業連関表（1985 年〜2020 年）、延長産業連関表（1973 年〜2022 年の毎年）の取引基本表を、1 行が 1 セルの縦長のテーブルにしたデータセットです。投入係数・逆行列係数・部門ごとの生産誘発係数と粗付加価値誘発係数も計算して収録しています。
+title:
+  ja: 産業連関表
+  en: Input-output tables
+description:
+  ja: |-
+    日本の産業連関表（1995・2000・2005・2011・2015・2020 年）、接続産業連関表（1985 年〜2020 年）、延長産業連関表（1973 年〜2022 年の毎年）の取引基本表を、1 行が 1 セルの縦長のテーブルにしたデータセットです。投入係数・逆行列係数・部門ごとの生産誘発係数と粗付加価値誘発係数も計算して収録しています。
 
-  OECD の国際産業連関表（ICIO、81 の国・地域 × 50 産業、1995 年〜2022 年）の取引額と、国×産業ごとの誘発係数も収録しています。
+    OECD の国際産業連関表（ICIO、81 の国・地域 × 50 産業、1995 年〜2022 年）の取引額と、国×産業ごとの誘発係数も収録しています。
 
-  出典：総務省ほか「産業連関表」「接続産業連関表」、経済産業省「延長産業連関表」、OECD (2025), Inter-Country Input-Output Database, http://oe.cd/icio。Queria が加工したものです。
+    出典：総務省ほか「産業連関表」「接続産業連関表」、経済産業省「延長産業連関表」、OECD (2025), Inter-Country Input-Output Database, http://oe.cd/icio。Queria が加工したものです。
+  en: |-
+    Basic transaction tables of Japan's input-output tables (1995, 2000, 2005, 2011, 2015, and 2020), linked input-output tables (1985 to 2020), and extended input-output tables (every year from 1973 to 2022), as long tables with one row per cell. The dataset also has calculated input coefficients, inverse matrix coefficients, and induced production and gross value added coefficients for each sector.
+
+    It also has the transaction values of the OECD Inter-Country Input-Output (ICIO) Database (81 countries and regions by 50 industries, 1995 to 2022) and the induced coefficients for each country and industry.
+
+    Source: Ministry of Internal Affairs and Communications and others, "Input-Output Tables" and "Linked Input-Output Tables"; Ministry of Economy, Trade and Industry, "Extended Input-Output Tables"; OECD (2025), Inter-Country Input-Output Database, http://oe.cd/icio. Processed by Queria.
 image: cover.png
 topics:
   - 産業連関表
