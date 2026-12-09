@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 産業連関表の一覧
-description: |-
-  収録している表の一覧です。1 行が 1 表です。ほかのテーブルは table_id でこの表を指します。
+title:
+  ja: 産業連関表の一覧
+  en: List of input-output tables
+description:
+  ja: |-
+    収録している表の一覧です。1 行が 1 表です。ほかのテーブルは table_id でこの表を指します。
 
-  - kind が national は 5 年ごとの産業連関表、linked は過去 3 時点を同じ部門分類にそろえた接続産業連関表、extended は経済産業省が毎年作る延長産業連関表です
-  - 接続表の古い 2 時点には名目と実質（最新時点の価格）の 2 つの表があります
-  - 2000 年以降の延長表には名目と実質（基準年の価格）の 2 つの表があります。1999 年以前は名目だけで、基本分類と、それを集計した統合分類の表があります。同じ基準年の延長表は部門分類が同じです
-  - 基本分類の表は行と列の部門が違うので、sector_count が NULL で、係数・逆行列は計算していません
+    - kind が national は 5 年ごとの産業連関表、linked は過去 3 時点を同じ部門分類にそろえた接続産業連関表、extended は経済産業省が毎年作る延長産業連関表です
+    - 接続表の古い 2 時点には名目と実質（最新時点の価格）の 2 つの表があります
+    - 2000 年以降の延長表には名目と実質（基準年の価格）の 2 つの表があります。1999 年以前は名目だけで、基本分類と、それを集計した統合分類の表があります。同じ基準年の延長表は部門分類が同じです
+    - 基本分類の表は行と列の部門が違うので、sector_count が NULL で、係数・逆行列は計算していません
+  en: |-
+    A list of the tables in this dataset. One row is one table. The other tables refer to it by table_id.
+
+    - kind national is the input-output table published every 5 years, linked is the linked input-output table, which uses the same sector classification for the past 3 points in time, and extended is the extended input-output table that the Ministry of Economy, Trade and Industry makes every year.
+    - The older 2 points in time of a linked table each have a nominal table and a real table (at the prices of the latest point in time).
+    - Extended tables for 2000 and later have a nominal table and a real table (at base-year prices). Tables for 1999 and earlier are nominal only, with a basic classification table and an integrated classification table that aggregates it. Extended tables with the same base year use the same sector classification.
+    - In basic classification tables the row and column sectors differ, so sector_count is NULL, and coefficients and inverse matrices are not calculated.
 primary_key: [table_id]
 columns:
   - name: table_id
@@ -50,4 +60,4 @@ columns:
     title: 出典のシート名
   - name: source_sha256
     title: 元のファイル
-    description: 表を読んだファイルの sha256。source_file の sha256 を指す
+    description: 表を読んだファイルの sha256。source_files の sha256 を指す

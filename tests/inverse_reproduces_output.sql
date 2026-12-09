@@ -26,7 +26,7 @@ demand as (
         m.import_coefficient
     from final_demand as f
     join editions as e using (table_id)
-    join {{ ref('sector_multipliers') }} as m on m.table_id = f.table_id and m.code = f.code
+    join {{ ref('multipliers_by_sector') }} as m on m.table_id = f.table_id and m.code = f.code
     where f.table_id in (
         select s.table_id from {{ ref('sectors') }} as s where s.side = 'col'
         group by all having count(*) filter (where s.name in ('最終需要計', '国内最終需要計')) = 2
@@ -36,12 +36,12 @@ demand as (
 induced as (
     select l.table_id, l.row_code as code,
         sum(l."open" * ((1 - d.import_coefficient) * d.domestic + (d.total - d.domestic))) as value
-    from {{ ref('leontief_inverse') }} as l
+    from {{ ref('leontief_inverse_coefficients') }} as l
     join demand as d on d.table_id = l.table_id and d.code = l.col_code
     group by all
 )
 
 select i.table_id, i.code, i.value as induced, m.output
 from induced as i
-join {{ ref('sector_multipliers') }} as m using (table_id, code)
+join {{ ref('multipliers_by_sector') }} as m using (table_id, code)
 where abs(i.value - m.output) > greatest(0.001 * abs(m.output), 1000)

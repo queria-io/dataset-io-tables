@@ -1,7 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: ICIO の最終需要の項目
-description: |-
-  transactions の col_item に入る最終需要の 6 項目です。
+title:
+  ja: ICIO の最終需要の項目
+  en: ICIO final demand items
+description:
+  ja: |-
+    transactions の col_item に入る最終需要の 6 項目です。
+  en: |-
+    The 6 final demand items that appear in col_item of transactions.
 primary_key: [code]
 columns:
   - name: code

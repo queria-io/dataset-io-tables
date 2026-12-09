@@ -1,0 +1,58 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 国×産業ごとの誘発係数
+  en: Multipliers by country and industry
+description:
+  ja: |-
+    国×産業ごとの産出額・付加価値と、全世界の逆行列 (I - A)^-1 から計算した誘発係数です。1 行が 1 年の 1 国の 1 産業です。
+
+    - A は投入係数（取引額 ÷ 列の国×産業の産出額）で、すべての国の産業を内生部門にしています
+    - 誘発係数は、その国×産業の最終需要が 1 単位増えたときの増加です。domestic_ の付く列は同じ国の中で起きる分だけを数えます
+    - value_added_multiplier と domestic_value_added_multiplier の差が、海外で生まれる付加価値の割合です
+  en: |-
+    Output and value added for each country and industry, and the multipliers calculated from the global inverse matrix (I - A)^-1. One row is one industry of one country in one year.
+
+    - A is the input coefficient matrix (transaction value divided by the output of the column country and industry). The industries of all countries are treated as endogenous sectors.
+    - A multiplier is the increase when the final demand for that country and industry increases by one unit. Columns with the domestic_ prefix count only the part that occurs within the same country.
+    - The difference between value_added_multiplier and domestic_value_added_multiplier is the share of value added created abroad.
+primary_key: [year, area, industry]
+columns:
+  - name: year
+    title: 対象年
+  - name: area
+    title: 国・地域コード
+  - name: area_name
+    title: 国・地域名
+  - name: industry
+    title: 産業コード
+    dimension: categorical
+  - name: industry_name
+    title: 産業名
+    dimension: categorical
+  - name: output
+    title: 産出額
+    description: 百万米ドル（名目、基本価格）
+  - name: value_added
+    title: 付加価値
+    description: 百万米ドル（名目、基本価格）
+  - name: value_added_ratio
+    title: 付加価値率
+    description: 付加価値 ÷ 産出額
+  - name: output_multiplier
+    title: 生産誘発係数（全世界）
+    description: 逆行列の列和
+  - name: domestic_output_multiplier
+    title: 生産誘発係数（国内）
+    description: 逆行列の列のうち、同じ国の行の和
+  - name: value_added_multiplier
+    title: 付加価値誘発係数（全世界）
+    description: 付加価値率 × 逆行列 の列和
+  - name: domestic_value_added_multiplier
+    title: 付加価値誘発係数（国内）
+    description: 付加価値率 × 逆行列 の列のうち、同じ国の行の和
+  - name: source_sha256
+    title: 元のファイル
+    description: 値を読んだ ICIO の zip の sha256。source_files の sha256 を指す
+metrics:
+  - {name: output, agg: sum, expr: output}
+  - {name: value_added, agg: sum, expr: value_added}

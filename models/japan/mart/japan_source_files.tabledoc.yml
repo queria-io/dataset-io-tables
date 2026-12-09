@@ -1,0 +1,41 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 元のファイル
+  en: Source files
+description:
+  ja: |-
+    tables・sectors・transactions を作った元のファイル（産業連関表の Excel）の一覧です。1 行が 1 つのファイルで、取得した URL・取得日時と、ファイルの sha256 を持ちます。
+
+    - tables・sectors・transactions の source_sha256 がこのテーブルの sha256 を指します
+    - 経済産業省のサイトにだけあるファイルは、プログラムから取得できないため、本体をこのデータセットのアセットとして保存しています。asset_sha256 の列からファイルを取得できます。ほかのファイルは本体を保存していないので、source_url から取得してください
+  en: |-
+    A list of the source files (Excel files of the input-output tables) that tables, sectors, and transactions were built from. One row is one file, with the URL it was fetched from, the retrieval time, and the sha256 of the file.
+
+    - The source_sha256 column of tables, sectors, and transactions refers to sha256 in this table.
+    - Files that are available only on the Ministry of Economy, Trade and Industry website cannot be fetched by a program, so the files themselves are stored as assets of this dataset. You can fetch them by asset_sha256. The other files are not stored, so fetch them from source_url.
+primary_key: [sha256]
+columns:
+  - name: source_url
+    title: ファイルの URL
+  - name: page_url
+    title: 掲載ページの URL
+    description: 記録していないので NULL
+  - name: sha256
+    title: ファイルの sha256
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得した日時
+    description: UTC
+  - name: etag
+    title: ETag
+    description: 取得したときの応答の ETag ヘッダー。無ければ NULL
+  - name: last_modified
+    title: Last-Modified
+    description: 取得したときの応答の Last-Modified ヘッダー。無ければ NULL
+  - name: asset_sha256
+    title: 保存したファイル
+    description: 本体をアセットとして保存したファイルの sha256。保存していないファイルは NULL
+    asset: true

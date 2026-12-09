@@ -1,3 +1,0 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: pipelines が書いた data/oecd/tables.csv を、列と値を変えずに読んだもの（収録している ICIO の年の一覧）
-hidden: true
