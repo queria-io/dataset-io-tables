@@ -23,7 +23,7 @@ curl -X POST "https://economic-impact.queria.io/v1/impact?key=$KEY" \
 3. 2 次波及効果: X1 で増えた雇用者所得に消費転換係数 k を掛けた額を、民間消費支出の構成比で部門に配った需要から生まれる生産。`consumption_rate`（k）を渡したときだけ計算します
 4. 粗付加価値と雇用者所得は、それぞれの生産に部門の粗付加価値率と雇用者所得率を掛けて求めます
 
-逆行列係数と部門ごとの係数は、データセットの `japan.leontief_inverse_coefficients` と `japan.multipliers_by_sector` をバッチで計算したものです。API は表 ID で 1 つの表の行だけを読み、掛け算と足し算だけをします。
+逆行列係数と部門ごとの係数は、データセットの `japan.leontief_inverse` と `japan.sector_multipliers` をバッチで計算したものです。API は表 ID で 1 つの表の行だけを読み、掛け算と足し算だけをします。
 
 - 需要は生産者価格で渡します。購入者価格の金額は、商業マージンと運輸マージンを商業・運輸の部門に分けてから渡してください
 - 全国の表なので、都道府県・市区町村の中だけの効果ではなく、国内全体の効果になります
@@ -78,7 +78,7 @@ pnpm dev         # data.queria.io の公開のデータを読む（worker/wrangl
 
 Cloudflare の Workers Builds が、`production` ブランチへの push で本番（`queria-economic-impact`、https://economic-impact.queria.io）に、`main` への push で stg（`queria-economic-impact-stg`、https://economic-impact.stg.queria.io）にデプロイします。main に入った変更は、main → production の PR を「Create a merge commit」でマージすると本番に出ます。
 
-stg は Cloudflare Access の内側にあり、API キーを stg の Queria で照合します。データは本番と同じ data.queria.io の公開データセットを読みます。手でデプロイするときは `pnpm run deploy`（本番）か `pnpm run deploy:stg`（stg）を実行します。
+stg は誰でも呼べますが、キーなしの試用はなく、stg の Queria で発行した API キーが要ります。キーは stg の Queria で照合します。データは本番と同じ data.queria.io の公開データセットを読みます。手でデプロイするときは `pnpm run deploy`（本番）か `pnpm run deploy:stg`（stg）を実行します。
 
 ## ライセンス
 
