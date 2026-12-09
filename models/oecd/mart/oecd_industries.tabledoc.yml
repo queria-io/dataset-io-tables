@@ -8,8 +8,8 @@ columns:
     title: 産業コード
   - name: name
     title: 産業名
-  - name: isic
+  - name: isic_code
     title: 対応する ISIC Rev.4 の部門
   - name: source_sha256
     title: 元のファイル
-    description: 読んだ ReadMe（ReadMe_ICIO_small.xlsx）の sha256。source_file の sha256 を指す
+    description: 読んだ ReadMe（ReadMe_ICIO_small.xlsx）の sha256。source_files の sha256 を指す

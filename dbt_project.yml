@@ -14,14 +14,18 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+vars:
+  public_names: true
+
 models:
   io_tables:
     +database: io_tables
+    # raw は取得したまま、stg は型付けと列名の付け替え。どちらも mart の SQL に展開し、テーブルは作らない
     japan:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: view
+        +materialized: ephemeral
       mart:
         +materialized: table
         # 経済波及効果の API (worker/) は表 ID の順に並べた leontief_inverse と sector_multipliers を、
@@ -34,14 +38,10 @@ models:
           - sql: "{{ \"CALL io_tables.set_option('parquet_compression', 'zstd', schema => 'japan')\" if env_var('FDL_WORKING', '') else 'SELECT 1' }}"
             transaction: false
     oecd:
+      # 取引額は 2.9 億行あるが、raw と stg はテーブルにせず mart の中で展開する
       raw:
-        +materialized: table
-        # 取引額は 2.9 億行あるので、raw と stg はテーブルにせず mart の中で展開する
-        raw_oecd_transactions:
-          +materialized: ephemeral
+        +materialized: ephemeral
       stg:
-        +materialized: view
-        stg_oecd_transactions:
-          +materialized: ephemeral
+        +materialized: ephemeral
       mart:
         +materialized: table

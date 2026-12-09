@@ -49,12 +49,12 @@
 | `japan.sectors` | 表ごとの行部門と列部門 |
 | `japan.transactions` | 取引基本表の値。1 行が 1 表の (行部門, 列部門) 1 つ。単位は百万円 |
 | `japan.input_coefficients` | 投入係数 |
-| `japan.leontief_inverse` | 逆行列係数。`open` が [I-(I-M)A]^-1 型、`closed` が (I-A)^-1 型 |
-| `japan.sector_multipliers` | 部門ごとの国内生産額・輸入係数・粗付加価値率・生産誘発係数・粗付加価値誘発係数と、経済波及効果の 2 次波及に使う雇用者所得率・民間消費支出の構成比 |
+| `japan.leontief_inverse_coefficients` | 逆行列係数。`open` が [I-(I-M)A]^-1 型、`closed` が (I-A)^-1 型 |
+| `japan.multipliers_by_sector` | 部門ごとの国内生産額・輸入係数・粗付加価値率・生産誘発係数・粗付加価値誘発係数と、経済波及効果の 2 次波及に使う雇用者所得率・民間消費支出の構成比 |
 | `oecd.tables` | ICIO の年の一覧 |
 | `oecd.areas` / `oecd.industries` / `oecd.final_demand_items` | 国・地域、産業、最終需要の項目 |
 | `oecd.transactions` | ICIO の取引額。1 行が 1 年の (行, 列) 1 つ。単位は百万米ドル |
-| `oecd.multipliers` | 国×産業ごとの産出額・付加価値と、全世界の逆行列 (I-A)^-1 から計算した誘発係数（全世界と国内） |
+| `oecd.multipliers_by_industry_annual` | 国×産業ごとの産出額・付加価値と、全世界の逆行列 (I-A)^-1 から計算した誘発係数（全世界と国内） |
 
 係数と逆行列は、生産者価格評価で行と列の部門が同じ表（`tables.sector_count` がある表）だけ計算しています。ICIO の逆行列は 1 年 4,050 × 4,050 と大きいため収録せず、誘発係数だけを収録しています。
 
@@ -64,7 +64,7 @@
 
 ```sql
 SELECT row_name, round(sum("open" * d.amount)) AS induced
-FROM io_tables.japan.leontief_inverse
+FROM io_tables.japan.leontief_inverse_coefficients
 JOIN (VALUES ('11', 10000.0)) AS d(code, amount) ON col_code = d.code
 WHERE table_id = 'national_2020_37'
 GROUP BY row_name
@@ -86,7 +86,7 @@ ON col_name USING sum(value);
 
 ```sql
 SELECT t.year, m.name, m.output_multiplier
-FROM io_tables.japan.sector_multipliers AS m
+FROM io_tables.japan.multipliers_by_sector AS m
 JOIN io_tables.japan.tables AS t USING (table_id)
 WHERE t.series = '2005-2011-2015' AND t.sector_count = 37 AND t.price = 'nominal'
 ORDER BY m.name, t.year;
@@ -97,7 +97,7 @@ ORDER BY m.name, t.year;
 ```sql
 SELECT year, value_added_multiplier, domestic_value_added_multiplier,
        value_added_multiplier - domestic_value_added_multiplier AS foreign
-FROM io_tables.oecd.multipliers
+FROM io_tables.oecd.multipliers_by_industry_annual
 WHERE area = 'JPN' AND industry = 'C29'
 ORDER BY year;
 ```
