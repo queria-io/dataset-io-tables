@@ -1,14 +1,19 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: ICIO の年の一覧
-description: |-
-  収録している OECD ICIO の年の一覧です。1 行が 1 年の表です。
+title:
+  ja: ICIO の年の一覧
+  en: ICIO years
+description:
+  ja: |-
+    収録している OECD ICIO の年の一覧です。1 行が 1 年の表です。
+  en: |-
+    A list of the OECD ICIO years in this dataset. One row is the table of one year.
 primary_key: [year]
 columns:
   - name: year
     title: 対象年
   - name: edition
-    title: ICIO の版の年
-    description: 2025 年版など。版が変わると過去の年の値も改訂されます
+    title: ICIO のバージョンの年
+    description: 2025 年のバージョンなど。バージョンが変わると過去の年の値も改訂されます
   - name: source_url
     title: 出典の URL
   - name: source_file_name

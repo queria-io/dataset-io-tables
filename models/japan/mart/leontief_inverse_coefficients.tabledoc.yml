@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 逆行列係数
-description: |-
-  列部門の最終需要が 1 単位増えたときに、行部門の生産が直接・間接に何単位増えるかを表す係数です。1 行が 1 表の行部門と列部門の組み合わせ 1 つです。
+title:
+  ja: 逆行列係数
+  en: Leontief inverse coefficients
+description:
+  ja: |-
+    列部門の最終需要が 1 単位増えたときに、行部門の生産が直接・間接に何単位増えるかを表す係数です。1 行が 1 表の行部門と列部門の組み合わせ 1 つです。
 
-  - open は [I-(I-M)A]^-1 型（輸入で賄われる分を除く）、closed は (I-A)^-1 型です。経済波及効果には通常 open を使います
-  - M は輸入係数（輸入計 ÷ (内生部門計 + 国内最終需要計)）です。2011 年に作成された表からは総務省の計算に合わせて国内最終需要計から調整項を除いています
-  - 公表されている逆行列係数表と、1995〜2015 年の表は小数点以下 6 桁まで一致します。2020 年表は出典の取引額が 10 億円単位に丸められているため、最大で 0.002 ほど違います
-  - 生産者価格評価の正方の表（sector_count がある表）だけです
+    - open は [I-(I-M)A]^-1 型（輸入で賄われる分を除く）、closed は (I-A)^-1 型です。経済波及効果には通常 open を使います
+    - M は輸入係数（輸入計 ÷ (内生部門計 + 国内最終需要計)）です。2011 年に作成された表からは総務省の計算に合わせて国内最終需要計から調整項を除いています
+    - 公表されている逆行列係数表と、1995〜2015 年の表は小数点以下 6 桁まで一致します。2020 年表は出典の取引額が 10 億円単位に丸められているため、最大で 0.002 ほど違います
+    - 生産者価格評価の正方の表（sector_count がある表）だけです
+  en: |-
+    Coefficients that show how many units of output of a row sector are produced, directly and indirectly, when the final demand for a column sector increases by one unit. One row is one pair of a row sector and a column sector of one table.
+
+    - open is the type [I-(I-M)A]^-1 (excluding the part met by imports) and closed is the type (I-A)^-1. Economic impact analyses normally use open.
+    - M is the import coefficient (total imports divided by (total of endogenous sectors plus total domestic final demand)). For tables created in 2011 or later, the adjustment item is excluded from total domestic final demand, in line with the calculation of the Ministry of Internal Affairs and Communications.
+    - The values match the published inverse matrix coefficient tables to 6 decimal places for the 1995 to 2015 tables. For the 2020 table they differ by up to about 0.002, because the source transaction values are rounded to units of one billion yen.
+    - Only square tables valued at producer prices (tables that have sector_count) are included.
 primary_key: [table_id, row_code, col_code]
 columns:
   - name: table_id
