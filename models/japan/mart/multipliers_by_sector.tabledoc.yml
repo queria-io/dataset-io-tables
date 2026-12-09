@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 部門ごとの誘発係数
-description: |-
-  部門ごとの国内生産額・輸入係数・粗付加価値率と、逆行列係数（[I-(I-M)A]^-1 型）から計算した誘発係数です。1 行が 1 表の 1 部門です。
+title:
+  ja: 部門ごとの誘発係数
+  en: Multipliers by sector
+description:
+  ja: |-
+    部門ごとの国内生産額・輸入係数・粗付加価値率と、逆行列係数（[I-(I-M)A]^-1 型）から計算した誘発係数です。1 行が 1 表の 1 部門です。
 
-  - 経済波及効果の 2 次波及（雇用者所得の増加から消費が増え、さらに生産が増える分）に使う雇用者所得率と民間消費支出の構成比も収録しています
+    - 経済波及効果の 2 次波及（雇用者所得の増加から消費が増え、さらに生産が増える分）に使う雇用者所得率と民間消費支出の構成比も収録しています
+  en: |-
+    Domestic output, import coefficients, and gross value added ratios for each sector, together with the multipliers calculated from the inverse matrix coefficients (type [I-(I-M)A]^-1). One row is one sector of one table.
+
+    - The table also has the compensation of employees ratio and the share of private consumption expenditure. Both are used for the secondary ripple effect of an economic impact analysis (the rise in consumption from higher compensation of employees, which in turn raises production).
 primary_key: [table_id, code]
 columns:
   - name: table_id

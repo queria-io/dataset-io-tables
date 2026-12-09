@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: ICIO の取引額
-description: |-
-  OECD ICIO の取引額です。1 行が 1 年の (行, 列) 1 つです。単位は百万米ドル（名目）です。
+title:
+  ja: ICIO の取引額
+  en: ICIO transactions
+description:
+  ja: |-
+    OECD ICIO の取引額です。1 行が 1 年の (行, 列) 1 つです。単位は百万米ドル（名目）です。
 
-  - 行は「row_area の row_item 産業」か、TLS（純生産物税）・VA（付加価値）です。TLS と VA は row_area が `_Z`（該当なし）です
-  - 列は「col_area の col_item 産業」の中間投入か、「col_area の最終需要」です。最終需要の項目は final_demand_items にあります
-  - 値が 0 のセルは収録していません。産出額は multipliers_by_industry_annual の output にあります
-  - row_area が `_Z` の行（TLS・VA）を除き、行の国 ≠ 列の国の行が国際取引（輸出入）です
+    - 行は「row_area の row_item 産業」か、TLS（純生産物税）・VA（付加価値）です。TLS と VA は row_area が `_Z`（該当なし）です
+    - 列は「col_area の col_item 産業」の中間投入か、「col_area の最終需要」です。最終需要の項目は final_demand_items にあります
+    - 値が 0 のセルは収録していません。産出額は multipliers_by_industry_annual の output にあります
+    - row_area が `_Z` の行（TLS・VA）を除き、行の国 ≠ 列の国の行が国際取引（輸出入）です
+  en: |-
+    The transaction values of the OECD ICIO. One row is one (row, column) pair in one year. The unit is million US dollars (nominal).
+
+    - A row is either the industry row_item of the country row_area, or TLS (taxes less subsidies on products) or VA (value added). For TLS and VA, row_area is `_Z` (not applicable).
+    - A column is either the intermediate input of the industry col_item of the country col_area, or the final demand of the country col_area. The final demand items are listed in final_demand_items.
+    - Cells with a value of 0 are not included. Output is in output of multipliers_by_industry_annual.
+    - Except for rows where row_area is `_Z` (TLS and VA), rows where the row country differs from the column country are international transactions (exports and imports).
 primary_key: [year, row_area, row_item, col_area, col_item]
 columns:
   - name: year
