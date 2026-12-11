@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 投入係数
-description: |-
-  列部門が 1 単位を生産するのに行部門から投入する量（取引額 ÷ 列部門の国内生産額）です。1 行が 1 表の行部門と列部門の組み合わせ 1 つです。
+title:
+  ja: 投入係数
+  en: Input coefficients
+description:
+  ja: |-
+    列部門が 1 単位を生産するのに行部門から投入する量（取引額 ÷ 列部門の国内生産額）です。1 行が 1 表の行部門と列部門の組み合わせ 1 つです。
 
-  - 生産者価格評価の正方の表（sector_count がある表）だけです
-  - 行には内生部門と粗付加価値の部門があります。0 の係数は収録していません
+    - 生産者価格評価の正方の表（sector_count がある表）だけです
+    - 行には内生部門と粗付加価値の部門があります。0 の係数は収録していません
+  en: |-
+    The amount that a row sector inputs to produce one unit of a column sector (transaction value divided by the domestic output of the column sector). One row is one pair of a row sector and a column sector of one table.
+
+    - Only square tables valued at producer prices (tables that have sector_count) are included.
+    - The rows include the endogenous sectors and the gross value added sectors. Coefficients of 0 are not included.
 primary_key: [table_id, row_code, col_code]
 columns:
   - name: table_id

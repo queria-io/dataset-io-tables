@@ -1,3 +1,0 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: ICIO のファイルを取得した記録を、取得のときに書いたまま読んだもの
-hidden: true

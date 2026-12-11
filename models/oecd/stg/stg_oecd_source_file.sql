@@ -1,5 +1,5 @@
 select
-    url,
+    url as source_url,
     page_url,
     sha256,
     bytes,

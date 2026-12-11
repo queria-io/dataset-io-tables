@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 取引基本表
-description: |-
-  取引基本表の値です。1 行が 1 表の行部門と列部門の組み合わせ 1 つです。
+title:
+  ja: 取引基本表
+  en: Basic transaction tables
+description:
+  ja: |-
+    取引基本表の値です。1 行が 1 表の行部門と列部門の組み合わせ 1 つです。
 
-  - 金額の単位は百万円です（2020 年表は出典が 10 億円単位なので、百万円に換算しています）
-  - 値の無いセルと 0 のセルは収録していません。無い組み合わせは 0 です
-  - 輸入などの控除項目は負の値です
+    - 金額の単位は百万円です（2020 年表は出典が 10 億円単位なので、百万円に換算しています）
+    - 値の無いセルと 0 のセルは収録していません。無い組み合わせは 0 です
+    - 輸入などの控除項目は負の値です
+  en: |-
+    The values of the basic transaction tables. One row is one pair of a row sector and a column sector of one table.
+
+    - The unit of the values is million yen. The 2020 table is published in units of one billion yen, so its values are converted to million yen.
+    - Cells with no value and cells with 0 are not included. A missing pair means 0.
+    - Deduction items such as imports are negative values.
 primary_key: [table_id, row_code, col_code]
 columns:
   - name: table_id
@@ -25,7 +34,7 @@ columns:
     description: 百万円
   - name: source_sha256
     title: 元のファイル
-    description: 値を読んだファイルの sha256。source_file の sha256 を指す
+    description: 値を読んだファイルの sha256。source_files の sha256 を指す
   - name: source_sheet
     title: 元のシート
     description: 値を読んだ Excel のシート名
