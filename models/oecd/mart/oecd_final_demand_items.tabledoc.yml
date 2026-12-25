@@ -10,7 +10,11 @@ description:
 primary_key: [code]
 columns:
   - name: code
-    title: 項目コード
+    title:
+      ja: 項目コード
+      en: Item code
     description: HFCE・NPISH・GGFC・GFCF・INVNT・DPABR
   - name: name
-    title: 項目名
+    title:
+      ja: 項目名
+      en: Item name

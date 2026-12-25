@@ -14,32 +14,66 @@ description:
 primary_key: [table_id, code]
 columns:
   - name: table_id
-    title: 表 ID
+    title:
+      ja: 表 ID
+      en: Table ID
   - name: code
-    title: 部門コード
+    title:
+      ja: 部門コード
+      en: Sector code
   - name: name
-    title: 部門名
+    title:
+      ja: 部門名
+      en: Sector name
     dimension: categorical
   - name: output
-    title: 国内生産額
-    description: 百万円
+    title:
+      ja: 国内生産額
+      en: Domestic production value
+    description:
+      ja: 百万円
+      en: Million yen
   - name: import_coefficient
-    title: 輸入係数
-    description: 輸入計 ÷ 国内需要（内生部門計 + 国内最終需要計）
+    title:
+      ja: 輸入係数
+      en: Import coefficient
+    description:
+      ja: 輸入計 ÷ 国内需要（内生部門計 + 国内最終需要計）
+      en: Total imports ÷ domestic demand (total of endogenous sectors + total domestic final demand)
   - name: value_added_ratio
-    title: 粗付加価値率
-    description: 粗付加価値部門計 ÷ 国内生産額
+    title:
+      ja: 粗付加価値率
+      en: Gross value added rate
+    description:
+      ja: 粗付加価値部門計 ÷ 国内生産額
+      en: Total gross value added sectors ÷ domestic production
   - name: output_multiplier
-    title: 生産誘発係数
-    description: この部門の最終需要が 1 単位増えたときの全部門の生産の増加（逆行列係数の列和）
+    title:
+      ja: 生産誘発係数
+      en: Production inducement coefficient
+    description:
+      ja: この部門の最終需要が 1 単位増えたときの全部門の生産の増加（逆行列係数の列和）
+      en: Increase in production of all sectors when final demand for this sector increases by 1 unit (column sum of inverse matrix coefficients)
   - name: value_added_multiplier
-    title: 粗付加価値誘発係数
-    description: この部門の最終需要が 1 単位増えたときの全部門の粗付加価値の増加
+    title:
+      ja: 粗付加価値誘発係数
+      en: Gross value added inducement coefficient
+    description:
+      ja: この部門の最終需要が 1 単位増えたときの全部門の粗付加価値の増加
+      en: Increase in gross value added of all sectors when final demand for this sector increases by 1 unit
   - name: compensation_ratio
-    title: 雇用者所得率
-    description: 雇用者所得 ÷ 国内生産額。雇用者所得の行が無い古い表は「賃金・俸給」の行で計算し、どちらも無い表は NULL。経済波及効果の 2 次波及に使います
+    title:
+      ja: 雇用者所得率
+      en: Employee compensation rate
+    description:
+      ja: 雇用者所得 ÷ 国内生産額。雇用者所得の行が無い古い表は「賃金・俸給」の行で計算し、どちらも無い表は NULL。経済波及効果の 2 次波及に使います
+      en: Employee income ÷ domestic production. Older tables without an employee income row calculate it with the "賃金・俸給" (wages and salaries) row, and tables with neither are NULL. Used for secondary spillover in economic ripple effects
   - name: household_consumption_share
-    title: 民間消費支出の構成比
-    description: この部門の民間消費支出 ÷ 内生部門の民間消費支出の合計。表ごとに合計すると 1 です。民間消費支出の列が無い表は「家計消費支出」の列で計算し、どちらも無い表は NULL
+    title:
+      ja: 民間消費支出の構成比
+      en: Composition ratio of private consumption expenditure
+    description:
+      ja: この部門の民間消費支出 ÷ 内生部門の民間消費支出の合計。表ごとに合計すると 1 です。民間消費支出の列が無い表は「家計消費支出」の列で計算し、どちらも無い表は NULL
+      en: Private consumption expenditure of this sector ÷ total private consumption expenditure of endogenous sectors. Sums to 1 per table. For tables without a private consumption expenditure column, calculated with the "家計消費支出" (household consumption expenditure) column; NULL for tables with neither
 metrics:
   - {name: output, agg: sum, expr: output}

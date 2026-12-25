@@ -10,14 +10,28 @@ description:
 primary_key: [year]
 columns:
   - name: year
-    title: 対象年
+    title:
+      ja: 対象年
+      en: Target year
   - name: edition
-    title: ICIO のバージョンの年
-    description: 2025 年のバージョンなど。バージョンが変わると過去の年の値も改訂されます
+    title:
+      ja: ICIO のバージョンの年
+      en: ICIO version year
+    description:
+      ja: 2025 年のバージョンなど。バージョンが変わると過去の年の値も改訂されます
+      en: 2025 version, etc. When the version changes, values of past years are also revised
   - name: source_url
-    title: 出典の URL
+    title:
+      ja: 出典の URL
+      en: Source URL
   - name: source_file_name
-    title: 出典のファイル名
+    title:
+      ja: 出典のファイル名
+      en: Source file name
   - name: source_sha256
-    title: 元のファイル
-    description: 値を読んだ ICIO の zip の sha256。source_files の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 値を読んだ ICIO の zip の sha256。source_files の sha256 を指す
+      en: sha256 of the ICIO zip from which the value was read. Refers to sha256 in source_files

@@ -20,44 +20,92 @@ description:
 primary_key: [table_id]
 columns:
   - name: table_id
-    title: 表 ID
-    description: national_2020_37（2020 年表の 37 部門）、linked2015_2005_37_real（平成17-23-27年接続表の 2005 年、実質）、extended2020_2022_52（2020 年基準の延長表の 2022 年、52 部門）の形
+    title:
+      ja: 表 ID
+      en: Table ID
+    description:
+      ja: national_2020_37（2020 年表の 37 部門）、linked2015_2005_37_real（平成17-23-27年接続表の 2005 年、実質）、extended2020_2022_52（2020 年基準の延長表の 2022 年、52 部門）の形
+      en: In the form national_2020_37 (37 sectors of the 2020 table), linked2015_2005_37_real (year 2005 of the Heisei 17-23-27 linked input-output tables, real), extended2020_2022_52 (year 2022 of the 2020-base extended table, 52 sectors)
   - name: kind
-    title: 表の種類
-    description: national（産業連関表）、linked（接続産業連関表）、extended（延長産業連関表）
+    title:
+      ja: 表の種類
+      en: Table type
+    description:
+      ja: national（産業連関表）、linked（接続産業連関表）、extended（延長産業連関表）
+      en: national (input-output table), linked (linked input-output tables), extended (extended input-output table)
     dimension: categorical
   - name: series
-    title: 接続表の時点・延長表の基準年
-    description: 接続表は対象にする 3 時点（2005-2011-2015 など）、延長表は基準にした産業連関表の年（2015 など）。産業連関表は NULL
+    title:
+      ja: 接続表の時点・延長表の基準年
+      en: Time of the input-output table and base year of the linked table
+    description:
+      ja: 接続表は対象にする 3 時点（2005-2011-2015 など）、延長表は基準にした産業連関表の年（2015 など）。産業連関表は NULL
+      en: For linked tables, the 3 covered time points (such as 2005-2011-2015); for extended tables, the year of the base input-output table (such as 2015). NULL for input-output tables
   - name: year
-    title: 対象年
+    title:
+      ja: 対象年
+      en: Target year
   - name: price
-    title: 名目・実質
-    description: nominal（名目）、real（実質）
+    title:
+      ja: 名目・実質
+      en: Nominal/real
+    description:
+      ja: nominal（名目）、real（実質）
+      en: nominal, real
     dimension: categorical
   - name: real_base_year
-    title: 実質の基準年
-    description: 実質の表の価格の年。名目の表は NULL
+    title:
+      ja: 実質の基準年
+      en: Base year for real values
+    description:
+      ja: 実質の表の価格の年。名目の表は NULL
+      en: Price year of the real-value table. NULL for nominal tables
   - name: price_basis
-    title: 価格の評価
-    description: producer（生産者価格評価）、purchaser（購入者価格評価）
+    title:
+      ja: 価格の評価
+      en: Price assessment
+    description:
+      ja: producer（生産者価格評価）、purchaser（購入者価格評価）
+      en: producer (valuation at producer prices), purchaser (valuation at purchaser prices)
     dimension: categorical
   - name: classification
-    title: 部門分類
-    description: 出典の表の分類名（統合大分類（37部門）など）
+    title:
+      ja: 部門分類
+      en: Sector category
+    description:
+      ja: 出典の表の分類名（統合大分類（37部門）など）
+      en: Classification name of the source table (integrated major classification (37 sectors), etc.)
     dimension: categorical
   - name: sector_count
-    title: 内生部門の数
-    description: 行と列の内生部門が同じ表だけ。基本分類の表は NULL
+    title:
+      ja: 内生部門の数
+      en: Number of endogenous sectors
+    description:
+      ja: 行と列の内生部門が同じ表だけ。基本分類の表は NULL
+      en: Only for tables whose endogenous sectors are the same for rows and columns. NULL for basic classification tables
   - name: title
-    title: 表の名前
+    title:
+      ja: 表の名前
+      en: Table name
   - name: source_unit
-    title: 出典の単位
-    description: 出典の Excel に書かれた単位。このデータセットの金額はすべて百万円に換算しています
+    title:
+      ja: 出典の単位
+      en: Source unit
+    description:
+      ja: 出典の Excel に書かれた単位。このデータセットの金額はすべて百万円に換算しています
+      en: Unit written in the source Excel file. All amounts in this dataset are converted to million yen
   - name: source_url
-    title: 出典の URL
+    title:
+      ja: 出典の URL
+      en: Source URL
   - name: source_sheet
-    title: 出典のシート名
+    title:
+      ja: 出典のシート名
+      en: Source sheet name
   - name: source_sha256
-    title: 元のファイル
-    description: 表を読んだファイルの sha256。source_files の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 表を読んだファイルの sha256。source_files の sha256 を指す
+      en: sha256 of the file from which the table was read. Refers to sha256 in source_files
