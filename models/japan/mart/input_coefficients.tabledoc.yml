@@ -16,16 +16,28 @@ description:
 primary_key: [table_id, row_code, col_code]
 columns:
   - name: table_id
-    title: 表 ID
+    title:
+      ja: 表 ID
+      en: Table ID
   - name: row_code
-    title: 行部門コード
+    title:
+      ja: 行部門コード
+      en: Row sector code
   - name: row_name
-    title: 行部門名
+    title:
+      ja: 行部門名
+      en: Row sector name
     dimension: categorical
   - name: col_code
-    title: 列部門コード
+    title:
+      ja: 列部門コード
+      en: Column sector code
   - name: col_name
-    title: 列部門名
+    title:
+      ja: 列部門名
+      en: Column sector name
     dimension: categorical
   - name: value
-    title: 投入係数
+    title:
+      ja: 投入係数
+      en: Input coefficient

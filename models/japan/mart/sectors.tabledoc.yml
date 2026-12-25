@@ -16,31 +16,63 @@ description:
 primary_key: [table_id, side, code]
 columns:
   - name: table_id
-    title: 表 ID
+    title:
+      ja: 表 ID
+      en: Table ID
   - name: side
-    title: 行・列
-    description: row（行部門）、col（列部門）
+    title:
+      ja: 行・列
+      en: Row or column
+    description:
+      ja: row（行部門）、col（列部門）
+      en: row (row sector), col (column sector)
     dimension: categorical
   - name: position
-    title: 表の中の順番
+    title:
+      ja: 表の中の順番
+      en: Order within table
   - name: code
-    title: 部門コード
+    title:
+      ja: 部門コード
+      en: Sector code
   - name: name
-    title: 部門名
+    title:
+      ja: 部門名
+      en: Sector name
     dimension: categorical
   - name: sector_type
-    title: 部門の区分
-    description: intermediate（内生部門）、intermediate_total（内生部門計）、final_demand（最終需要の列）、value_added（粗付加価値の行）、output（国内生産額）、reference（国内総生産などの参考の行・列）
+    title:
+      ja: 部門の区分
+      en: Sector classification
+    description:
+      ja: intermediate（内生部門）、intermediate_total（内生部門計）、final_demand（最終需要の列）、value_added（粗付加価値の行）、output（国内生産額）、reference（国内総生産などの参考の行・列）
+      en: intermediate (intermediate sectors), intermediate_total (total of intermediate sectors), final_demand (final demand columns), value_added (gross value added rows), output (domestic production), reference (reference rows and columns such as GDP)
     dimension: categorical
   - name: is_total
-    title: 計の部門
-    description: 名前が「計」「合計」で終わる部門。合計するときは除きます
+    title:
+      ja: 計の部門
+      en: Total sector
+    description:
+      ja: 名前が「計」「合計」で終わる部門。合計するときは除きます
+      en: Sectors whose names end in "計" or "合計" (total). Exclude them when summing
   - name: source_sha256
-    title: 元のファイル
-    description: 部門を読んだファイルの sha256。source_files の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 部門を読んだファイルの sha256。source_files の sha256 を指す
+      en: sha256 of the file from which the sector was read. Refers to sha256 in source_files
   - name: source_sheet
-    title: 元のシート
-    description: 部門を読んだ Excel のシート名
+    title:
+      ja: 元のシート
+      en: Source sheet
+    description:
+      ja: 部門を読んだ Excel のシート名
+      en: Name of the Excel sheet from which the sector was read
   - name: source_row
-    title: 元の行番号
-    description: 部門名を読んだ Excel の行番号（1 始まり）。列部門は見出しの行。1999 年以前の延長表の統合分類の内生部門の行部門は、基本分類の複数の行をまとめた部門なので NULL
+    title:
+      ja: 元の行番号
+      en: Source row number
+    description:
+      ja: 部門名を読んだ Excel の行番号（1 始まり）。列部門は見出しの行。1999 年以前の延長表の統合分類の内生部門の行部門は、基本分類の複数の行をまとめた部門なので NULL
+      en: Excel row number (starting from 1) from which the sector name was read. Column sectors use the heading row. Row sectors of the endogenous sectors in the integrated classification of extended tables for 1999 and earlier are sectors that combine several rows of the basic classification, so they are NULL

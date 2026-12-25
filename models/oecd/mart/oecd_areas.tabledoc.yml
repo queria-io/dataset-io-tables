@@ -10,10 +10,20 @@ description:
 primary_key: [code]
 columns:
   - name: code
-    title: 国・地域コード
-    description: ISO 3166-1 alpha-3（ROW は Rest of the World）
+    title:
+      ja: 国・地域コード
+      en: Country/region code
+    description:
+      ja: ISO 3166-1 alpha-3（ROW は Rest of the World）
+      en: ISO 3166-1 alpha-3 (ROW is Rest of the World)
   - name: name
-    title: 国・地域名
+    title:
+      ja: 国・地域名
+      en: Country/region name
   - name: source_sha256
-    title: 元のファイル
-    description: 読んだ ReadMe（ReadMe_ICIO_small.xlsx）の sha256。source_files の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 読んだ ReadMe（ReadMe_ICIO_small.xlsx）の sha256。source_files の sha256 を指す
+      en: sha256 of the ReadMe that was read (ReadMe_ICIO_small.xlsx). Refers to sha256 in source_files

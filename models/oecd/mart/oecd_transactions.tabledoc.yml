@@ -20,26 +20,52 @@ description:
 primary_key: [year, row_area, row_item, col_area, col_item]
 columns:
   - name: year
-    title: 対象年
+    title:
+      ja: 対象年
+      en: Target year
   - name: row_area
-    title: 行の国・地域
-    description: 供給する側。TLS・VA の行は `_Z`（該当なし）
+    title:
+      ja: 行の国・地域
+      en: Row country or region
+    description:
+      ja: 供給する側。TLS・VA の行は `_Z`（該当なし）
+      en: Supplying side. Rows for TLS and VA are `_Z` (not applicable)
   - name: row_item
-    title: 行の産業・項目
-    description: 産業コード、または TLS（純生産物税）・VA（付加価値）
+    title:
+      ja: 行の産業・項目
+      en: Row industry or item
+    description:
+      ja: 産業コード、または TLS（純生産物税）・VA（付加価値）
+      en: Industry code, or TLS (taxes less subsidies on products) or VA (value added)
     dimension: categorical
   - name: col_area
-    title: 列の国・地域
-    description: 使う側（中間投入する産業か最終需要）の国・地域
+    title:
+      ja: 列の国・地域
+      en: Column country or region
+    description:
+      ja: 使う側（中間投入する産業か最終需要）の国・地域
+      en: Country or region of the using side (industry making intermediate input, or final demand)
   - name: col_item
-    title: 列の産業・最終需要項目
-    description: 産業コード、または最終需要の項目（HFCE など）
+    title:
+      ja: 列の産業・最終需要項目
+      en: Column industry or final demand item
+    description:
+      ja: 産業コード、または最終需要の項目（HFCE など）
+      en: Industry code, or final demand item (HFCE, etc.)
     dimension: categorical
   - name: value
-    title: 取引額
-    description: 百万米ドル（名目）
+    title:
+      ja: 取引額
+      en: Transaction value
+    description:
+      ja: 百万米ドル（名目）
+      en: Million US dollars (nominal)
   - name: source_sha256
-    title: 元のファイル
-    description: 値を読んだ ICIO の zip の sha256。source_files の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 値を読んだ ICIO の zip の sha256。source_files の sha256 を指す
+      en: sha256 of the ICIO zip from which the value was read. Refers to sha256 in source_files
 metrics:
   - {name: value, agg: sum, expr: value}

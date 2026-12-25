@@ -10,11 +10,21 @@ description:
 primary_key: [code]
 columns:
   - name: code
-    title: 産業コード
+    title:
+      ja: 産業コード
+      en: Industry code
   - name: name
-    title: 産業名
+    title:
+      ja: 産業名
+      en: Industry name
   - name: isic_code
-    title: 対応する ISIC Rev.4 の部門
+    title:
+      ja: 対応する ISIC Rev.4 の部門
+      en: Corresponding ISIC Rev.4 section
   - name: source_sha256
-    title: 元のファイル
-    description: 読んだ ReadMe（ReadMe_ICIO_small.xlsx）の sha256。source_files の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 読んだ ReadMe（ReadMe_ICIO_small.xlsx）の sha256。source_files の sha256 を指す
+      en: sha256 of the ReadMe that was read (ReadMe_ICIO_small.xlsx). Refers to sha256 in source_files

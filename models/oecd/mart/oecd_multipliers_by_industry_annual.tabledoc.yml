@@ -18,41 +18,83 @@ description:
 primary_key: [year, area, industry]
 columns:
   - name: year
-    title: 対象年
+    title:
+      ja: 対象年
+      en: Target year
   - name: area
-    title: 国・地域コード
+    title:
+      ja: 国・地域コード
+      en: Country/region code
   - name: area_name
-    title: 国・地域名
+    title:
+      ja: 国・地域名
+      en: Country/region name
   - name: industry
-    title: 産業コード
+    title:
+      ja: 産業コード
+      en: Industry code
     dimension: categorical
   - name: industry_name
-    title: 産業名
+    title:
+      ja: 産業名
+      en: Industry name
     dimension: categorical
   - name: output
-    title: 産出額
-    description: 百万米ドル（名目、基本価格）
+    title:
+      ja: 産出額
+      en: Output value
+    description:
+      ja: 百万米ドル（名目、基本価格）
+      en: Million US dollars (nominal, basic prices)
   - name: value_added
-    title: 付加価値
-    description: 百万米ドル（名目、基本価格）
+    title:
+      ja: 付加価値
+      en: Value added
+    description:
+      ja: 百万米ドル（名目、基本価格）
+      en: Million US dollars (nominal, basic prices)
   - name: value_added_ratio
-    title: 付加価値率
-    description: 付加価値 ÷ 産出額
+    title:
+      ja: 付加価値率
+      en: Value-added ratio
+    description:
+      ja: 付加価値 ÷ 産出額
+      en: Value added ÷ output
   - name: output_multiplier
-    title: 生産誘発係数（全世界）
-    description: 逆行列の列和
+    title:
+      ja: 生産誘発係数（全世界）
+      en: Production inducement coefficient (whole world)
+    description:
+      ja: 逆行列の列和
+      en: Column sum of the inverse matrix
   - name: domestic_output_multiplier
-    title: 生産誘発係数（国内）
-    description: 逆行列の列のうち、同じ国の行の和
+    title:
+      ja: 生産誘発係数（国内）
+      en: Production inducement coefficient (domestic)
+    description:
+      ja: 逆行列の列のうち、同じ国の行の和
+      en: Sum of the rows of the same country within a column of the inverse matrix
   - name: value_added_multiplier
-    title: 付加価値誘発係数（全世界）
-    description: 付加価値率 × 逆行列 の列和
+    title:
+      ja: 付加価値誘発係数（全世界）
+      en: Value-added inducement coefficient (worldwide)
+    description:
+      ja: 付加価値率 × 逆行列 の列和
+      en: Column sum of value-added ratio × inverse matrix
   - name: domestic_value_added_multiplier
-    title: 付加価値誘発係数（国内）
-    description: 付加価値率 × 逆行列 の列のうち、同じ国の行の和
+    title:
+      ja: 付加価値誘発係数（国内）
+      en: Value-added inducement coefficient (domestic)
+    description:
+      ja: 付加価値率 × 逆行列 の列のうち、同じ国の行の和
+      en: Sum of the rows of the same country in the column of value-added ratio × inverse matrix
   - name: source_sha256
-    title: 元のファイル
-    description: 値を読んだ ICIO の zip の sha256。source_files の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 値を読んだ ICIO の zip の sha256。source_files の sha256 を指す
+      en: sha256 of the ICIO zip from which the value was read. Refers to sha256 in source_files
 metrics:
   - {name: output, agg: sum, expr: output}
   - {name: value_added, agg: sum, expr: value_added}
