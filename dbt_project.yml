@@ -28,7 +28,7 @@ models:
         +materialized: ephemeral
       mart:
         +materialized: table
-        # 経済波及効果の API (worker/) は表 ID の順に並べた leontief_inverse と sector_multipliers を、
+        # 経済波及効果の API (queria-io/apis の economic-impact) は表 ID の順に並べた leontief_inverse と sector_multipliers を、
         # 行グループの最小・最大で絞って Range で読む。行グループを小さくして、1 つの表で読む量を抑える。
         # 設定はスキーマに付く (dbt は __dbt_tmp に書いてから改名するので、テーブルに付けても効かない)。
         # PR のビルド確認 (ci/profiles.yml) は DuckLake に書かないので流さない
