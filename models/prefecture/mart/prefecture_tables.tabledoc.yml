@@ -31,6 +31,7 @@ columns:
     description:
       ja: JIS X 0401 の 2 桁のコード
       en: 2-digit code of JIS X 0401
+    entity: jp.prefecture
   - name: prefecture
     title:
       ja: 都道府県名
