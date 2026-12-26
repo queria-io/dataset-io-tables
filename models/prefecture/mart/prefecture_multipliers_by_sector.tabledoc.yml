@@ -1,0 +1,81 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県の部門ごとの誘発係数
+  en: Multipliers by sector of prefectures
+description:
+  ja: |-
+    部門ごとの県内生産額・移輸入係数・粗付加価値率と、逆行列係数（[I-(I-M)A]^-1 型）から計算した誘発係数です。1 行が 1 表の 1 部門です。
+
+    - 誘発係数は県内に生まれる分だけです。移輸入の割合が大きい部門ほど小さくなります
+    - 経済波及効果の 2 次波及に使う雇用者所得率と民間消費支出の構成比も収録しています
+  en: |-
+    Output, inflow coefficients, and gross value added ratios for each sector, together with the multipliers calculated from the inverse matrix coefficients (type [I-(I-M)A]^-1). One row is one sector of one table.
+
+    - The multipliers cover only the effect within the prefecture. The larger the share of inflows, the smaller the multiplier.
+    - The table also has the compensation of employees ratio and the share of private consumption expenditure, which are used for the secondary ripple effect of an economic impact analysis.
+primary_key: [table_id, code]
+columns:
+  - name: table_id
+    title:
+      ja: 表 ID
+      en: Table ID
+  - name: code
+    title:
+      ja: 部門コード
+      en: Sector code
+  - name: name
+    title:
+      ja: 部門名
+      en: Sector name
+    dimension: categorical
+  - name: output
+    title:
+      ja: 県内生産額
+      en: Output of the prefecture
+    description:
+      ja: 百万円
+      en: Million yen
+  - name: inflow_coefficient
+    title:
+      ja: 移輸入係数
+      en: Inflow coefficient
+    description:
+      ja: （移入 + 輸入）÷ 県内需要合計（内生部門計 + 県内最終需要計）
+      en: (Inflows from other prefectures + imports) ÷ total demand within the prefecture (total of endogenous sectors + total final demand within the prefecture)
+  - name: value_added_ratio
+    title:
+      ja: 粗付加価値率
+      en: Gross value added rate
+    description:
+      ja: 粗付加価値部門計 ÷ 県内生産額
+      en: Total gross value added sectors ÷ output of the prefecture
+  - name: output_multiplier
+    title:
+      ja: 生産誘発係数
+      en: Production inducement coefficient
+    description:
+      ja: この部門の最終需要が 1 単位増えたときの県内の全部門の生産の増加（逆行列係数の列和）
+      en: Increase in production of all sectors in the prefecture when final demand for this sector increases by 1 unit (column sum of inverse matrix coefficients)
+  - name: value_added_multiplier
+    title:
+      ja: 粗付加価値誘発係数
+      en: Gross value added inducement coefficient
+    description:
+      ja: この部門の最終需要が 1 単位増えたときの県内の全部門の粗付加価値の増加
+      en: Increase in gross value added of all sectors in the prefecture when final demand for this sector increases by 1 unit
+  - name: compensation_ratio
+    title:
+      ja: 雇用者所得率
+      en: Employee compensation rate
+    description:
+      ja: 雇用者所得 ÷ 県内生産額。経済波及効果の 2 次波及に使います
+      en: Employee income ÷ output of the prefecture. Used for secondary spillover in economic ripple effects
+  - name: household_consumption_share
+    title:
+      ja: 民間消費支出の構成比
+      en: Composition ratio of private consumption expenditure
+    description:
+      ja: この部門の民間消費支出 ÷ 内生部門の民間消費支出の合計。表ごとに合計すると 1 です
+      en: Private consumption expenditure of this sector ÷ total private consumption expenditure of endogenous sectors. Sums to 1 per table
+metrics:
+  - {name: output, agg: sum, expr: output}

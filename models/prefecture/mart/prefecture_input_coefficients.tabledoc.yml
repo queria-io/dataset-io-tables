@@ -1,0 +1,41 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県の投入係数
+  en: Input coefficients of prefectures
+description:
+  ja: |-
+    列部門が 1 単位を生産するのに行部門から投入する量（取引額 ÷ 列部門の県内生産額）です。1 行が 1 表の行部門と列部門の組み合わせ 1 つです。
+
+    - 行には内生部門と粗付加価値の部門があります。0 の係数は収録していません
+  en: |-
+    The amount that a row sector inputs to produce one unit of a column sector (transaction value divided by the output of the column sector in the prefecture). One row is one pair of a row sector and a column sector of one table.
+
+    - The rows include the endogenous sectors and the gross value added sectors. Coefficients of 0 are not included.
+primary_key: [table_id, row_code, col_code]
+columns:
+  - name: table_id
+    title:
+      ja: 表 ID
+      en: Table ID
+  - name: row_code
+    title:
+      ja: 行部門コード
+      en: Row sector code
+  - name: row_name
+    title:
+      ja: 行部門名
+      en: Row sector name
+    dimension: categorical
+  - name: col_code
+    title:
+      ja: 列部門コード
+      en: Column sector code
+  - name: col_name
+    title:
+      ja: 列部門名
+      en: Column sector name
+    dimension: categorical
+  - name: value
+    title:
+      ja: 投入係数
+      en: Input coefficient

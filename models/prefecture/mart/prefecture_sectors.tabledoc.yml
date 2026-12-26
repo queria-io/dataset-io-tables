@@ -1,0 +1,78 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県の表の部門
+  en: Sectors of prefectural tables
+description:
+  ja: |-
+    表ごとの行部門と列部門です。1 行が 1 表の行または列の部門 1 つです。
+
+    - 部門のコードと分け方は都道府県によって違います。都道府県を比べるときは名前も確認してください
+    - 出典にコードの無い計の行・列は、名前をコードにしています
+  en: |-
+    The row and column sectors of each table. One row is one row or column sector of one table.
+
+    - Sector codes and how sectors are split differ by prefecture. Check the names when you compare prefectures.
+    - Total rows and columns that have no code in the source use their names as codes.
+primary_key: [table_id, side, code]
+columns:
+  - name: table_id
+    title:
+      ja: 表 ID
+      en: Table ID
+  - name: side
+    title:
+      ja: 行・列
+      en: Row or column
+    description:
+      ja: row（行部門）、col（列部門）
+      en: row (row sector), col (column sector)
+    dimension: categorical
+  - name: position
+    title:
+      ja: 表の中の順番
+      en: Order within table
+  - name: code
+    title:
+      ja: 部門コード
+      en: Sector code
+  - name: name
+    title:
+      ja: 部門名
+      en: Sector name
+    dimension: categorical
+  - name: sector_type
+    title:
+      ja: 部門の区分
+      en: Sector classification
+    description:
+      ja: intermediate（内生部門）、intermediate_total（内生部門計。東京都の表は本社を除く小計も）、final_demand（最終需要の列）、value_added（粗付加価値の行）、output（県内生産額）、reference（県内総生産などの参考の行・列）
+      en: intermediate (intermediate sectors), intermediate_total (total of intermediate sectors; in the Tokyo table, also the subtotal excluding headquarters), final_demand (final demand columns), value_added (gross value added rows), output (output of the prefecture), reference (reference rows and columns such as gross prefectural product)
+    dimension: categorical
+  - name: is_total
+    title:
+      ja: 計の部門
+      en: Total sector
+    description:
+      ja: 名前が「計」「合計」で終わる部門。合計するときは除きます
+      en: Sectors whose names end in "計" or "合計" (total). Exclude them when summing
+  - name: source_sha256
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 部門を読んだファイルの sha256。source_files の sha256 を指す
+      en: sha256 of the file from which the sector was read. Refers to sha256 in source_files
+  - name: source_sheet
+    title:
+      ja: 元のシート
+      en: Source sheet
+    description:
+      ja: 部門を読んだ Excel のシート名
+      en: Name of the Excel sheet from which the sector was read
+  - name: source_row
+    title:
+      ja: 元の行番号
+      en: Source row number
+    description:
+      ja: 部門名を読んだ Excel の行番号（1 始まり）。列部門は見出しの行
+      en: Excel row number (starting from 1) from which the sector name was read. Column sectors use the heading row.

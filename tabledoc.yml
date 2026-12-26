@@ -7,15 +7,19 @@ description:
   ja: |-
     日本の産業連関表（1995・2000・2005・2011・2015・2020 年）、接続産業連関表（1985 年〜2020 年）、延長産業連関表（1973 年〜2022 年の毎年）の取引基本表を、1 行が 1 セルの縦長のテーブルにしたデータセットです。投入係数・逆行列係数・部門ごとの生産誘発係数と粗付加価値誘発係数も計算して収録しています。
 
+    都道府県の産業連関表（2020 年、16 都道府県）の取引基本表と、県内への経済波及効果を計算できる係数も収録しています。
+
     OECD の国際産業連関表（ICIO、81 の国・地域 × 50 産業、1995 年〜2022 年）の取引額と、国×産業ごとの誘発係数も収録しています。
 
-    出典：総務省ほか「産業連関表」「接続産業連関表」、経済産業省「延長産業連関表」、OECD (2025), Inter-Country Input-Output Database, http://oe.cd/icio。Queria が加工したものです。
+    出典：総務省ほか「産業連関表」「接続産業連関表」、経済産業省「延長産業連関表」、各都道府県と北海道開発局の産業連関表、OECD (2025), Inter-Country Input-Output Database, http://oe.cd/icio。Queria が加工したものです。
   en: |-
     Basic transaction tables of Japan's input-output tables (1995, 2000, 2005, 2011, 2015, and 2020), linked input-output tables (1985 to 2020), and extended input-output tables (every year from 1973 to 2022), as long tables with one row per cell. The dataset also has calculated input coefficients, inverse matrix coefficients, and induced production and gross value added coefficients for each sector.
 
+    It also has the basic transaction tables of prefectural input-output tables (2020, 16 prefectures), with coefficients for calculating the economic impact within each prefecture.
+
     It also has the transaction values of the OECD Inter-Country Input-Output (ICIO) Database (81 countries and regions by 50 industries, 1995 to 2022) and the induced coefficients for each country and industry.
 
-    Source: Ministry of Internal Affairs and Communications and others, "Input-Output Tables" and "Linked Input-Output Tables"; Ministry of Economy, Trade and Industry, "Extended Input-Output Tables"; OECD (2025), Inter-Country Input-Output Database, http://oe.cd/icio. Processed by Queria.
+    Source: Ministry of Internal Affairs and Communications and others, "Input-Output Tables" and "Linked Input-Output Tables"; Ministry of Economy, Trade and Industry, "Extended Input-Output Tables"; input-output tables of the prefectures and the Hokkaido Regional Development Bureau; OECD (2025), Inter-Country Input-Output Database, http://oe.cd/icio. Processed by Queria.
 image: cover.png
 topics:
   - 産業連関表
@@ -31,6 +35,7 @@ topics:
   - ICIO
   - 国際産業連関表
   - グローバルバリューチェーン
+  - 都道府県産業連関表
 language: ja
 licenses:
   - JP-GOV-STD-2.0
@@ -39,6 +44,14 @@ licenses:
     title: OECD Terms and Conditions（データ）
     commercial_use: true
     share_alike: false
+    attribution_required: true
+  # 都道府県の表の利用条件。どの表がどれかは prefecture.tables の license 列にある
+  - CC-BY-4.0
+  - CC-BY-2.1-JP
+  - JP-PDL-1.0
+  - id: NIIGATA-TOKEI
+    url: https://www.pref.niigata.lg.jp/site/tokei/0806761.html
+    title: 新潟県の統計データの利用条件（出所を明示して引用・転載できる）
     attribution_required: true
 
 sources:
@@ -57,6 +70,54 @@ sources:
   - id: inter-country-input-output-tables
     title: OECD Inter-Country Input-Output (ICIO) Tables
     url: https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html
+  - id: prefecture-01
+    title: 北海道 産業連関表
+    url: https://www.hkd.mlit.go.jp/ky/ki/keikaku/jtfkjs0000004nkx.html
+  - id: prefecture-02
+    title: 青森県 産業連関表
+    url: https://opendata.pref.aomori.lg.jp/dataset/2441.html
+  - id: prefecture-04
+    title: 宮城県 産業連関表
+    url: https://www.pref.miyagi.jp/soshiki/toukei/rennkann.html
+  - id: prefecture-13
+    title: 東京都 産業連関表
+    url: https://www.toukei.metro.tokyo.lg.jp/sanren/2020/sr20t1.htm
+  - id: prefecture-15
+    title: 新潟県 産業連関表
+    url: https://www.pref.niigata.lg.jp/site/tokei/0806761.html
+  - id: prefecture-19
+    title: 山梨県 産業連関表
+    url: https://www.pref.yamanashi.jp/toukei_2/HP/R2renkan.html
+  - id: prefecture-20
+    title: 長野県 産業連関表
+    url: https://tokei.pref.nagano.lg.jp/statistics/27789.html
+  - id: prefecture-22
+    title: 静岡県 産業連関表
+    url: https://toukei.pref.shizuoka.jp/bunsekihan/data/r02_002.html
+  - id: prefecture-24
+    title: 三重県 産業連関表
+    url: https://www.pref.mie.lg.jp/DATABOX/00006816699_000010001.htm
+  - id: prefecture-28
+    title: 兵庫県 産業連関表
+    url: https://web.pref.hyogo.lg.jp/kk11/hyogoio/index.html
+  - id: prefecture-30
+    title: 和歌山県 産業連関表
+    url: https://www.pref.wakayama.lg.jp/prefg/020300/sangyo/R2/d00220299.html
+  - id: prefecture-33
+    title: 岡山県 産業連関表
+    url: https://www.pref.okayama.jp/page/detail-16600.html
+  - id: prefecture-38
+    title: 愛媛県 産業連関表
+    url: https://www.pref.ehime.jp/toukeibox/datapage/sanren/sanren-p01.html
+  - id: prefecture-40
+    title: 福岡県 産業連関表
+    url: https://data.bodik.jp/dataset/400009_sangyourenkanhyou_r2
+  - id: prefecture-43
+    title: 熊本県 産業連関表
+    url: https://www.pref.kumamoto.jp/soshiki/20/50333.html
+  - id: prefecture-46
+    title: 鹿児島県 産業連関表
+    url: https://www.pref.kagoshima.jp/ac09/tokei/bunya/keizai/renkan/i-o.html
 
 contributors:
   - id: soumu
@@ -66,6 +127,70 @@ contributors:
   - id: meti
     title: 経済産業省
     url: https://www.meti.go.jp/
+    roles: [rightsHolder]
+  - id: hkd
+    title: 国土交通省北海道開発局
+    url: https://www.hkd.mlit.go.jp/
+    roles: [rightsHolder]
+  - id: prefecture-02
+    title: 青森県
+    url: https://www.pref.aomori.lg.jp/
+    roles: [rightsHolder]
+  - id: prefecture-04
+    title: 宮城県
+    url: https://www.pref.miyagi.jp/
+    roles: [rightsHolder]
+  - id: prefecture-13
+    title: 東京都
+    url: https://www.metro.tokyo.lg.jp/
+    roles: [rightsHolder]
+  - id: prefecture-15
+    title: 新潟県
+    url: https://www.pref.niigata.lg.jp/
+    roles: [rightsHolder]
+  - id: prefecture-19
+    title: 山梨県
+    url: https://www.pref.yamanashi.jp/
+    roles: [rightsHolder]
+  - id: prefecture-20
+    title: 長野県
+    url: https://www.pref.nagano.lg.jp/
+    roles: [rightsHolder]
+  - id: prefecture-22
+    title: 静岡県
+    url: https://www.pref.shizuoka.jp/
+    roles: [rightsHolder]
+  - id: prefecture-24
+    title: 三重県
+    url: https://www.pref.mie.lg.jp/
+    roles: [rightsHolder]
+  - id: prefecture-28
+    title: 兵庫県
+    url: https://web.pref.hyogo.lg.jp/
+    roles: [rightsHolder]
+  - id: prefecture-30
+    title: 和歌山県
+    url: https://www.pref.wakayama.lg.jp/
+    roles: [rightsHolder]
+  - id: prefecture-33
+    title: 岡山県
+    url: https://www.pref.okayama.jp/
+    roles: [rightsHolder]
+  - id: prefecture-38
+    title: 愛媛県
+    url: https://www.pref.ehime.jp/
+    roles: [rightsHolder]
+  - id: prefecture-40
+    title: 福岡県
+    url: https://www.pref.fukuoka.lg.jp/
+    roles: [rightsHolder]
+  - id: prefecture-43
+    title: 熊本県
+    url: https://www.pref.kumamoto.jp/
+    roles: [rightsHolder]
+  - id: prefecture-46
+    title: 鹿児島県
+    url: https://www.pref.kagoshima.jp/
     roles: [rightsHolder]
   - id: oecd
     title: OECD
@@ -79,6 +204,10 @@ schemas:
     title:
       ja: 日本の産業連関表
       en: Input-output tables for Japan
+  - name: prefecture
+    title:
+      ja: 都道府県の産業連関表
+      en: Prefectural input-output tables
   - name: oecd
     title:
       ja: OECD 国際産業連関表（ICIO）
