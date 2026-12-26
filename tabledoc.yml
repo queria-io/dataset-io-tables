@@ -76,6 +76,10 @@ spatial_coverage: [JP]
 update_frequency: irregular
 schemas:
   - name: japan
-    title: 日本の産業連関表
+    title:
+      ja: 日本の産業連関表
+      en: Input-output tables for Japan
   - name: oecd
-    title: OECD 国際産業連関表（ICIO）
+    title:
+      ja: OECD 国際産業連関表（ICIO）
+      en: OECD Inter-Country Input-Output (ICIO) tables
