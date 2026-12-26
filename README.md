@@ -116,11 +116,7 @@ ORDER BY million_usd DESC;
 
 ## 経済波及効果 API
 
-`worker/` は、このデータセットの逆行列係数と部門ごとの係数から経済波及効果（直接効果・1 次波及効果・2 次波及効果）を計算する API です。使い方と計算方法は [worker/README.md](worker/README.md) にあります。
-
-### セルフホスト
-
-自分の Cloudflare アカウントの Worker として、同じ API を動かせます。手順は [worker/README.md のセルフホスト](worker/README.md#セルフホスト) にあります。
+このデータセットの逆行列係数と部門ごとの係数から経済波及効果（直接効果・1 次波及効果・2 次波及効果）を計算する API は [queria-io/apis の economic-impact](https://github.com/queria-io/apis/tree/main/apis/economic-impact) にあります。使い方・計算方法・セルフホストの手順もそこにあります。
 
 ## 注意
 
