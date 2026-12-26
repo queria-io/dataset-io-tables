@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県の取引基本表
+  en: Basic transaction tables of prefectures
+description:
+  ja: |-
+    都道府県の取引基本表の値です。1 行が 1 表の行部門と列部門の組み合わせ 1 つです。
+
+    - 金額の単位は百万円です（千円・万円単位の表は百万円に換算しています）
+    - 値の無いセルと 0 のセルは収録していません。無い組み合わせは 0 です
+    - 移輸入などの控除項目の符号は出典のままです
+  en: |-
+    The values of the basic transaction tables of prefectures. One row is one pair of a row sector and a column sector of one table.
+
+    - The unit of the values is million yen. Tables published in other units are converted to million yen.
+    - Cells with no value and cells with 0 are not included. A missing pair means 0.
+    - The signs of deduction items such as inflows and imports are kept as in the source.
+primary_key: [table_id, row_code, col_code]
+columns:
+  - name: table_id
+    title:
+      ja: 表 ID
+      en: Table ID
+  - name: row_code
+    title:
+      ja: 行部門コード
+      en: Row sector code
+  - name: row_name
+    title:
+      ja: 行部門名
+      en: Row sector name
+    dimension: categorical
+  - name: col_code
+    title:
+      ja: 列部門コード
+      en: Column sector code
+  - name: col_name
+    title:
+      ja: 列部門名
+      en: Column sector name
+    dimension: categorical
+  - name: value
+    title:
+      ja: 金額
+      en: Amount
+    description:
+      ja: 百万円
+      en: Million yen
+  - name: source_sha256
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 値を読んだファイルの sha256。source_files の sha256 を指す
+      en: sha256 of the file from which the value was read. Refers to sha256 in source_files
+  - name: source_sheet
+    title:
+      ja: 元のシート
+      en: Source sheet
+    description:
+      ja: 値を読んだ Excel のシート名
+      en: Excel sheet name from which the value was read
+  - name: source_row
+    title:
+      ja: 元の行番号
+      en: Source row number
+    description:
+      ja: 値を読んだ Excel の行番号（1 始まり）
+      en: Excel row number from which the value was read (starting at 1)
+metrics:
+  - {name: value, agg: sum, expr: value}

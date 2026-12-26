@@ -75,33 +75,56 @@ def derive_table(table: dict, sectors: list[dict], cells: dict[tuple[str, str], 
     va_rows = [s["code"] for s in rows if positions[one(row_names, "内生部門計")] < int(s["position"]) < positions[va_total]]
 
     get = lambda r, c: cells.get((r, c), 0.0)  # noqa: E731
-    x = np.array([get(output_row, c) for c in endo])
     # 行の国内生産額 (列の計) と列の国内生産額 (行の計) が合わない表は係数を計算しない。
     # 1980 年基準の延長表 (1982〜1985 年) は、出典の事業用火力発電などの列に粗付加価値と国内生産額が無い
     output_col = one(col_names, "国内生産額", "生産額")
-    unbalanced = [r for r, v in zip(endo, x) if abs(get(r, output_col) - v) > 1]
+    unbalanced = [r for r in endo if abs(get(r, output_col) - get(output_row, r)) > 1]
     if unbalanced:
         logger.warning("  %s: 行と列の国内生産額が合わない部門があるので係数を計算しない (%s)", table["table_id"], ", ".join(unbalanced[:5]))
         return [], [], []
+    return solve(
+        table["table_id"], endo, va_rows, cells,
+        output_row=output_row,
+        va_total=va_total,
+        compensation_row=next((row_names[n] for n in ("雇用者所得", "賃金・俸給") if n in row_names), None),
+        consumption_col=next((col_names[n] for n in ("民間消費支出", "家計消費支出") if n in col_names), None),
+        demand=[get(r, endo_total) + sum(get(r, c) for c in domestic_final) - (get(r, adjustment) if adjustment else 0) for r in endo],
+        imports=[-sum(get(r, c) for c in imports) for r in endo],
+    )
+
+
+def solve(
+    tid: str,
+    endo: list[str],
+    va_rows: list[str],
+    cells: dict[tuple[str, str], float],
+    *,
+    output_row: str,
+    va_total: str,
+    compensation_row: str | None,
+    consumption_col: str | None,
+    demand: list[float],
+    imports: list[float],
+):
+    """投入係数・逆行列係数・部門ごとの係数の行を返す。demand は輸入係数の分母、imports は輸入計 (正の値)。"""
+    get = lambda r, c: cells.get((r, c), 0.0)  # noqa: E731
+    x = np.array([get(output_row, c) for c in endo])
     z = np.array([[get(r, c) for c in endo] for r in endo])
+    demand = np.array(demand)
     with np.errstate(divide="ignore", invalid="ignore"):
         a = np.where(x > 0, z / x, 0.0)
         va = np.array([[get(r, c) for c in endo] for r in va_rows])
         va_coef = np.where(x > 0, va / x, 0.0)
-        demand = np.array([get(r, endo_total) + sum(get(r, c) for c in domestic_final) - (get(r, adjustment) if adjustment else 0) for r in endo])
-        m = np.where(demand != 0, -np.array([sum(get(r, c) for c in imports) for r in endo]) / demand, 0.0)
+        m = np.where(demand != 0, np.array(imports) / demand, 0.0)
         va_ratio = np.where(x > 0, np.array([get(va_total, c) for c in endo]) / x, 0.0)
-        compensation_row = next((row_names[n] for n in ("雇用者所得", "賃金・俸給") if n in row_names), None)
         compensation = np.where(x > 0, np.array([get(compensation_row, c) for c in endo]) / x, 0.0) if compensation_row else None
-        consumption_col = next((col_names[n] for n in ("民間消費支出", "家計消費支出") if n in col_names), None)
         consumption = np.array([get(r, consumption_col) for r in endo]) if consumption_col else None
         consumption_share = consumption / consumption.sum() if consumption is not None and consumption.sum() > 0 else None
 
-    eye = np.eye(n)
+    eye = np.eye(len(endo))
     open_inv = np.linalg.inv(eye - (eye - np.diag(m)) @ a)
     closed_inv = np.linalg.inv(eye - a)
 
-    tid = table["table_id"]
     coefficients = [
         {"table_id": tid, "row_code": r, "col_code": c, "value": round(v, 10)}
         for codes, matrix in ((endo, a), (va_rows, va_coef))

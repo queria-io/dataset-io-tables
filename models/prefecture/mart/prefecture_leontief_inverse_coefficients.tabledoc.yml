@@ -1,0 +1,51 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県の逆行列係数
+  en: Leontief inverse coefficients of prefectures
+description:
+  ja: |-
+    列部門の最終需要が 1 単位増えたときに、行部門の生産が直接・間接に何単位増えるかを表す係数です。1 行が 1 表の行部門と列部門の組み合わせ 1 つです。
+
+    - open は [I-(I-M)A]^-1 型（移輸入で賄われる分を除く）、closed は (I-A)^-1 型です。県内への経済波及効果には通常 open を使います
+    - M は移輸入係数です。県外からの移入と海外からの輸入の合計を、県内需要合計で割ったものです
+    - 県外に出ていった需要が、ほかの県の生産を通じて戻ってくる分は含みません
+    - 公表されている逆行列係数表との差は README にあります
+  en: |-
+    Coefficients that show how many units of output of a row sector are produced, directly and indirectly, when the final demand for a column sector increases by one unit. One row is one pair of a row sector and a column sector of one table.
+
+    - open is the type [I-(I-M)A]^-1 (excluding the part met by inflows and imports) and closed is the type (I-A)^-1. Analyses of the economic impact within the prefecture normally use open.
+    - M is the inflow coefficient: inflows from other prefectures plus imports from abroad, divided by total demand within the prefecture.
+    - Demand that flows out to other prefectures and comes back through their production is not included.
+    - See the README for the differences from the published inverse matrix coefficient tables.
+primary_key: [table_id, row_code, col_code]
+columns:
+  - name: table_id
+    title:
+      ja: 表 ID
+      en: Table ID
+  - name: row_code
+    title:
+      ja: 行部門コード
+      en: Row sector code
+  - name: row_name
+    title:
+      ja: 行部門名
+      en: Row sector name
+    dimension: categorical
+  - name: col_code
+    title:
+      ja: 列部門コード
+      en: Column sector code
+  - name: col_name
+    title:
+      ja: 列部門名
+      en: Column sector name
+    dimension: categorical
+  - name: open
+    title:
+      ja: 逆行列係数（[I-(I-M)A]^-1 型）
+      en: Inverse matrix coefficient ([I-(I-M)A]^-1 type)
+  - name: closed
+    title:
+      ja: 逆行列係数（(I-A)^-1 型）
+      en: Inverse matrix coefficient ((I-A)^-1 type)

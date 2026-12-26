@@ -1,0 +1,93 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県の産業連関表の一覧
+  en: List of prefectural input-output tables
+description:
+  ja: |-
+    収録している都道府県の表の一覧です。1 行が 1 表です。ほかのテーブルは table_id でこの表を指します。
+
+    - 二次利用の条件を確認できた都道府県の表だけを収録しています
+    - 部門の数は都道府県によって 37〜40 と違います。農業や観光などの部門を分けている県があるためです
+    - 利用条件は表ごとに違います。license と license_url を確認してください
+  en: |-
+    A list of the prefectural tables in this dataset. One row is one table. The other tables refer to it by table_id.
+
+    - Only tables of prefectures whose terms of reuse were confirmed are included.
+    - The number of sectors differs by prefecture, because some prefectures split sectors such as agriculture or tourism.
+    - The terms of use differ from table to table. Check license and license_url.
+primary_key: [table_id]
+columns:
+  - name: table_id
+    title:
+      ja: 表 ID
+      en: Table ID
+    description:
+      ja: prefecture13_2020_37 のように、都道府県コード・対象年・内生部門の数をつなげた形
+      en: In the form prefecture13_2020_37 (prefecture code, target year, and number of endogenous sectors)
+  - name: prefecture_code
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: JIS X 0401 の 2 桁のコード
+      en: 2-digit code of JIS X 0401
+  - name: prefecture
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    dimension: categorical
+  - name: year
+    title:
+      ja: 対象年
+      en: Target year
+  - name: title
+    title:
+      ja: 表の名前
+      en: Table name
+  - name: classification
+    title:
+      ja: 部門分類
+      en: Sector category
+    dimension: categorical
+  - name: sector_count
+    title:
+      ja: 内生部門の数
+      en: Number of endogenous sectors
+  - name: source_unit
+    title:
+      ja: 出典の単位
+      en: Source unit
+    description:
+      ja: 出典の Excel に書かれた単位。このデータセットの金額はすべて百万円に換算しています
+      en: Unit written in the source Excel file. All amounts in this dataset are converted to million yen
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+  - name: page_url
+    title:
+      ja: 掲載ページの URL
+      en: URL of the posting page
+  - name: license
+    title:
+      ja: 利用条件
+      en: License
+    description:
+      ja: CC-BY-4.0、CC-BY-2.1-JP、JP-PDL-1.0（公共データ利用規約 第1.0版）、NIIGATA-TOKEI（出所を明示して引用・転載できる）
+      en: CC-BY-4.0, CC-BY-2.1-JP, JP-PDL-1.0 (Public Data License 1.0), NIIGATA-TOKEI (may be quoted and reproduced with the source stated)
+    dimension: categorical
+  - name: license_url
+    title:
+      ja: 利用条件のページ
+      en: URL of the terms of use
+  - name: source_sheet
+    title:
+      ja: 出典のシート名
+      en: Source sheet name
+  - name: source_sha256
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 表を読んだファイルの sha256。source_files の sha256 を指す
+      en: sha256 of the file from which the table was read. Refers to sha256 in source_files

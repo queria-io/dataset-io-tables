@@ -1,0 +1,50 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都道府県の元のファイル
+  en: Source files of prefectural tables
+description:
+  ja: |-
+    都道府県の表を作った元のファイル（産業連関表の Excel）の一覧です。1 行が 1 つのファイルです。
+
+    - tables・sectors・transactions の source_sha256 がこのテーブルの sha256 を指します
+  en: |-
+    A list of the source files (Excel files of the input-output tables) that the prefectural tables were built from. One row is one file.
+
+    - The source_sha256 column of tables, sectors, and transactions refers to sha256 in this table.
+primary_key: [sha256]
+columns:
+  - name: source_url
+    title:
+      ja: ファイルの URL
+      en: File URL
+  - name: page_url
+    title:
+      ja: 掲載ページの URL
+      en: URL of the posting page
+  - name: sha256
+    title:
+      ja: ファイルの sha256
+      en: File sha256
+  - name: bytes
+    title:
+      ja: バイト数
+      en: Number of bytes
+  - name: media_type
+    title:
+      ja: メディアタイプ
+      en: Media type
+  - name: retrieved_at
+    title:
+      ja: 取得した日時
+      en: Retrieval date and time
+    description: UTC
+  - name: etag
+    title: ETag
+    description:
+      ja: 取得したときの応答の ETag ヘッダー。無ければ NULL
+      en: ETag header of the response at retrieval. NULL if none
+  - name: last_modified
+    title: Last-Modified
+    description:
+      ja: 取得したときの応答の Last-Modified ヘッダー。無ければ NULL
+      en: Last-Modified header of the response at retrieval. NULL if none
