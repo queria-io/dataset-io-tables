@@ -49,10 +49,6 @@ licenses:
   - CC-BY-4.0
   - CC-BY-2.1-JP
   - JP-PDL-1.0
-  - id: NIIGATA-TOKEI
-    url: https://www.pref.niigata.lg.jp/site/tokei/0806761.html
-    title: 新潟県の統計データの利用条件（出所を明示して引用・転載できる）
-    attribution_required: true
 
 sources:
   - id: data-io
