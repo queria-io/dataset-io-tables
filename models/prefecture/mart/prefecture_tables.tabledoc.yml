@@ -73,8 +73,8 @@ columns:
       ja: 利用条件
       en: License
     description:
-      ja: CC-BY-4.0、CC-BY-2.1-JP、JP-PDL-1.0（公共データ利用規約 第1.0版）、NIIGATA-TOKEI（出所を明示して引用・転載できる）
-      en: CC-BY-4.0, CC-BY-2.1-JP, JP-PDL-1.0 (Public Data License 1.0), NIIGATA-TOKEI (may be quoted and reproduced with the source stated)
+      ja: CC-BY-4.0、CC-BY-2.1-JP、JP-PDL-1.0（公共データ利用規約 第1.0版）
+      en: CC-BY-4.0, CC-BY-2.1-JP, JP-PDL-1.0 (Public Data License 1.0)
     dimension: categorical
   - name: license_url
     title:

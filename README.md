@@ -21,7 +21,7 @@
 | [青森県](https://opendata.pref.aomori.lg.jp/dataset/2441.html) | [CC BY 4.0](https://opendata.pref.aomori.lg.jp/dataset/2441.html) |
 | [宮城県](https://www.pref.miyagi.jp/soshiki/toukei/rennkann.html) | [CC BY 4.0](https://miyagi.dataeye.jp/datasets/1120) |
 | [東京都](https://www.toukei.metro.tokyo.lg.jp/sanren/2020/sr20t1.htm) | [CC BY 4.0](https://catalog.data.metro.tokyo.lg.jp/dataset/t000003d2000001077) |
-| [新潟県](https://www.pref.niigata.lg.jp/site/tokei/0806761.html) | [出所を明示すれば引用・転載できる](https://www.pref.niigata.lg.jp/site/tokei/0806761.html) |
+| [新潟県](https://www.pref.niigata.lg.jp/site/tokei/0806761.html) | [CC BY 4.0](https://www.pref.niigata.lg.jp/site/userguide/od-kiyaku.html) |
 | [山梨県](https://www.pref.yamanashi.jp/toukei_2/HP/R2renkan.html) | [CC BY 4.0](https://www.pref.yamanashi.jp/opendata/statistics/toukei.html) |
 | [長野県](https://tokei.pref.nagano.lg.jp/statistics/27789.html) | [CC BY 4.0](https://tokei.pref.nagano.lg.jp/terms-service) |
 | [静岡県](https://toukei.pref.shizuoka.jp/bunsekihan/data/r02_002.html) | [CC BY 4.0](https://toukei.pref.shizuoka.jp/site/index.html) |
