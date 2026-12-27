@@ -22,20 +22,36 @@ description:
     Source: Ministry of Internal Affairs and Communications and others, "Input-Output Tables" and "Linked Input-Output Tables"; Ministry of Economy, Trade and Industry, "Extended Input-Output Tables"; input-output tables of the prefectures and the Hokkaido Regional Development Bureau; OECD (2025), Inter-Country Input-Output Database, http://oe.cd/icio. Processed by Queria.
 image: cover.png
 topics:
-  - 産業連関表
-  - 産業連関分析
-  - 経済波及効果
-  - 取引基本表
-  - 投入係数
-  - 逆行列係数
-  - 生産誘発
-  - 接続産業連関表
-  - 延長産業連関表
-  - input-output table
-  - ICIO
-  - 国際産業連関表
-  - グローバルバリューチェーン
-  - 都道府県産業連関表
+  ja:
+    - 産業連関表
+    - 産業連関分析
+    - 経済波及効果
+    - 取引基本表
+    - 投入係数
+    - 逆行列係数
+    - 生産誘発
+    - 接続産業連関表
+    - 延長産業連関表
+    - input-output table
+    - ICIO
+    - 国際産業連関表
+    - グローバルバリューチェーン
+    - 都道府県産業連関表
+  en:
+    - input-output tables
+    - input-output analysis
+    - economic ripple effects
+    - transaction tables
+    - input coefficients
+    - Leontief inverse
+    - induced production
+    - linked input-output tables
+    - updated input-output tables
+    - input-output table
+    - ICIO
+    - international input-output tables
+    - global value chains
+    - prefectural input-output tables
 language: ja
 licenses:
   - JP-GOV-STD-2.0
