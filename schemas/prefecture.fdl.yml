@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: prefecture
+title:
+  ja: 都道府県の産業連関表
+  en: Prefectural input-output tables

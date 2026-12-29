@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: oecd
+title:
+  ja: OECD 国際産業連関表（ICIO）
+  en: OECD Inter-Country Input-Output (ICIO) tables

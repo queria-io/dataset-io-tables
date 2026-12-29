@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: prefecture.transactions
 title:
   ja: 都道府県の取引基本表
   en: Basic transaction tables of prefectures

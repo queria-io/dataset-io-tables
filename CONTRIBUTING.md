@@ -16,4 +16,4 @@ scripts/build.sh   # fdl checkout → python main.py → fdl commit
 
 `pipelines/prefectures.csv` に 1 行追加します。二次利用の条件が掲載ページ・サイトの規約・オープンデータカタログで確認できる表だけを追加し、`license` と `license_url` に書きます。シートに単位が書かれていない表は `unit` に書きます。
 
-見出しの形が違う表は `pipelines/prefecture.py` の `reshape` でそろえます。行と列の生産額が合わない表は取り込みが止まります。追加したら、計算した逆行列係数を都道府県が公表している表と比べてください。`README.md` と `tabledoc.yml` の出典にも追加します。
+見出しの形が違う表は `pipelines/prefecture.py` の `reshape` でそろえます。行と列の生産額が合わない表は取り込みが止まります。追加したら、計算した逆行列係数を都道府県が公表している表と比べてください。`README.md` と `datapackage.json` の出典にも追加します。

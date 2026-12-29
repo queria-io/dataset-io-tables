@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: prefecture.input_coefficients
 title:
   ja: 都道府県の投入係数
   en: Input coefficients of prefectures

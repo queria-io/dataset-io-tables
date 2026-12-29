@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: oecd.transactions
 title:
   ja: ICIO の取引額
   en: ICIO transactions
