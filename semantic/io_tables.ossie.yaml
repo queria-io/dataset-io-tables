@@ -1,0 +1,93 @@
+version: 0.3.0.dev0
+name: io_tables
+datasets:
+- name: japan__multipliers_by_sector
+  source:
+    kind: table
+    identifier:
+    - japan
+    - multipliers_by_sector
+  fields:
+  - name: src_output
+    expression:
+      sql: '"output"'
+  metrics:
+  - name: output
+    expression:
+      sql: sum(src_output)
+- name: japan__transactions
+  source:
+    kind: table
+    identifier:
+    - japan
+    - transactions
+  fields:
+  - name: src_value
+    expression:
+      sql: '"value"'
+  metrics:
+  - name: value
+    expression:
+      sql: sum(src_value)
+- name: oecd__multipliers_by_industry_annual
+  source:
+    kind: table
+    identifier:
+    - oecd
+    - multipliers_by_industry_annual
+  fields:
+  - name: src_output
+    expression:
+      sql: '"output"'
+  - name: src_value_added
+    expression:
+      sql: '"value_added"'
+  metrics:
+  - name: output
+    expression:
+      sql: sum(src_output)
+  - name: value_added
+    expression:
+      sql: sum(src_value_added)
+- name: oecd__transactions
+  source:
+    kind: table
+    identifier:
+    - oecd
+    - transactions
+  fields:
+  - name: src_value
+    expression:
+      sql: '"value"'
+  metrics:
+  - name: value
+    expression:
+      sql: sum(src_value)
+- name: prefecture__multipliers_by_sector
+  source:
+    kind: table
+    identifier:
+    - prefecture
+    - multipliers_by_sector
+  fields:
+  - name: src_output
+    expression:
+      sql: '"output"'
+  metrics:
+  - name: output
+    expression:
+      sql: sum(src_output)
+- name: prefecture__transactions
+  source:
+    kind: table
+    identifier:
+    - prefecture
+    - transactions
+  fields:
+  - name: src_value
+    expression:
+      sql: '"value"'
+  metrics:
+  - name: value
+    expression:
+      sql: sum(src_value)

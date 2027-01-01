@@ -68,5 +68,3 @@ columns:
     description:
       ja: 値を読んだ Excel の行番号（1 始まり）
       en: Excel row number from which the value was read (starting at 1)
-metrics:
-  - {name: value, agg: sum, expr: value}
