@@ -20,10 +20,12 @@
 
 import csv
 import logging
+import os
 import re
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.error import URLError
 
 import pandas as pd
 
@@ -66,7 +68,15 @@ def fetch_sheet(source: Prefecture, out: Path) -> list[dict]:
 
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "table.xlsx"
-        record = fetch_file(source.url, path, user_agent=USER_AGENT, timeout=120)
+        pr = os.getenv("GITHUB_EVENT_NAME") == "pull_request"
+        try:
+            record = fetch_file(source.url, path, user_agent=USER_AGENT, timeout=120, **({"retries": 1} if pr else {}))
+        except (TimeoutError, URLError) as error:
+            if not pr or not isinstance(getattr(error, "reason", error), TimeoutError):
+                raise
+            from ci.previous import previous_sheet
+
+            return previous_sheet(source, out)
         frame = pd.read_excel(path, sheet_name=source.sheet, header=None, dtype=object, nrows=MAX_ROWS)
     write_rows(
         (
@@ -216,7 +226,8 @@ def download_prefectures(output_dir: Path = OUTPUT_DIR) -> None:
     sources = prefectures()
     # URL とシートが前回と同じ県は取得しない
     ingest(TABLE, {code: f"{s.url}#{s.sheet}" for code, s in sources.items()}, lambda code, out: fetch_sheet(sources[code], out),
-           workers=6, batch=10, sample=len(sources), remove_missing=True)
+           workers=6, batch=10, sample=len(sources), remove_missing=True,
+           **({"max_failed": 0} if os.getenv("GITHUB_EVENT_NAME") == "pull_request" else {}))
     frames, files = read_sheets(list(sources))
     results = [convert(sources[code], frames[code], files[code]["sha256"]) for code in sorted(frames)]
     output_dir.mkdir(parents=True, exist_ok=True)

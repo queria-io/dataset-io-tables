@@ -34,7 +34,6 @@ columns:
     description:
       ja: national（産業連関表）、linked（接続産業連関表）、extended（延長産業連関表）
       en: national (input-output table), linked (linked input-output tables), extended (extended input-output table)
-    dimension: categorical
   - name: series
     title:
       ja: 接続表の時点・延長表の基準年
@@ -53,7 +52,6 @@ columns:
     description:
       ja: nominal（名目）、real（実質）
       en: nominal, real
-    dimension: categorical
   - name: real_base_year
     title:
       ja: 実質の基準年
@@ -68,7 +66,6 @@ columns:
     description:
       ja: producer（生産者価格評価）、purchaser（購入者価格評価）
       en: producer (valuation at producer prices), purchaser (valuation at purchaser prices)
-    dimension: categorical
   - name: classification
     title:
       ja: 部門分類
@@ -76,7 +73,6 @@ columns:
     description:
       ja: 出典の表の分類名（統合大分類（37部門）など）
       en: Classification name of the source table (integrated major classification (37 sectors), etc.)
-    dimension: categorical
   - name: sector_count
     title:
       ja: 内生部門の数

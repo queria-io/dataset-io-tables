@@ -38,7 +38,6 @@ columns:
     description:
       ja: 産業コード、または TLS（純生産物税）・VA（付加価値）
       en: Industry code, or TLS (taxes less subsidies on products) or VA (value added)
-    dimension: categorical
   - name: col_area
     title:
       ja: 列の国・地域
@@ -53,7 +52,6 @@ columns:
     description:
       ja: 産業コード、または最終需要の項目（HFCE など）
       en: Industry code, or final demand item (HFCE, etc.)
-    dimension: categorical
   - name: value
     title:
       ja: 取引額

@@ -32,7 +32,6 @@ columns:
     title:
       ja: 行部門名
       en: Row sector name
-    dimension: categorical
   - name: col_code
     title:
       ja: 列部門コード
@@ -41,7 +40,6 @@ columns:
     title:
       ja: 列部門名
       en: Column sector name
-    dimension: categorical
   - name: open
     title:
       ja: 逆行列係数（[I-(I-M)A]^-1 型）

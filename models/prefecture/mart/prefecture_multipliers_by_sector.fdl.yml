@@ -28,7 +28,6 @@ columns:
     title:
       ja: 部門名
       en: Sector name
-    dimension: categorical
   - name: output
     title:
       ja: 県内生産額

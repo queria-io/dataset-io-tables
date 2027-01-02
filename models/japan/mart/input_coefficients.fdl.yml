@@ -28,7 +28,6 @@ columns:
     title:
       ja: 行部門名
       en: Row sector name
-    dimension: categorical
   - name: col_code
     title:
       ja: 列部門コード
@@ -37,7 +36,6 @@ columns:
     title:
       ja: 列部門名
       en: Column sector name
-    dimension: categorical
   - name: value
     title:
       ja: 投入係数
