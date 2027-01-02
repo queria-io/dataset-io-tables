@@ -27,7 +27,6 @@ columns:
     description:
       ja: row（行部門）、col（列部門）
       en: row (row sector), col (column sector)
-    dimension: categorical
   - name: position
     title:
       ja: 表の中の順番
@@ -40,7 +39,6 @@ columns:
     title:
       ja: 部門名
       en: Sector name
-    dimension: categorical
   - name: sector_type
     title:
       ja: 部門の区分
@@ -48,7 +46,6 @@ columns:
     description:
       ja: intermediate（内生部門）、intermediate_total（内生部門計）、final_demand（最終需要の列）、value_added（粗付加価値の行）、output（国内生産額）、reference（国内総生産などの参考の行・列）
       en: intermediate (intermediate sectors), intermediate_total (total of intermediate sectors), final_demand (final demand columns), value_added (gross value added rows), output (domestic production), reference (reference rows and columns such as GDP)
-    dimension: categorical
   - name: is_total
     title:
       ja: 計の部門

@@ -28,7 +28,6 @@ columns:
     title:
       ja: 部門名
       en: Sector name
-    dimension: categorical
   - name: output
     title:
       ja: 県内生産額
@@ -78,5 +77,3 @@ columns:
     description:
       ja: この部門の民間消費支出 ÷ 内生部門の民間消費支出の合計。表ごとに合計すると 1 です
       en: Private consumption expenditure of this sector ÷ total private consumption expenditure of endogenous sectors. Sums to 1 per table
-metrics:
-  - {name: output, agg: sum, expr: output}

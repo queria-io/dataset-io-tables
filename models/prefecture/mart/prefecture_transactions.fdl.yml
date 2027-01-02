@@ -30,7 +30,6 @@ columns:
     title:
       ja: 行部門名
       en: Row sector name
-    dimension: categorical
   - name: col_code
     title:
       ja: 列部門コード
@@ -39,7 +38,6 @@ columns:
     title:
       ja: 列部門名
       en: Column sector name
-    dimension: categorical
   - name: value
     title:
       ja: 金額
@@ -68,5 +66,3 @@ columns:
     description:
       ja: 値を読んだ Excel の行番号（1 始まり）
       en: Excel row number from which the value was read (starting at 1)
-metrics:
-  - {name: value, agg: sum, expr: value}

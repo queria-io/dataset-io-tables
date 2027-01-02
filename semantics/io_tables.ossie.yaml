@@ -1,0 +1,304 @@
+version: 0.3.0.dev0
+name: io_tables
+datasets:
+- name: japan__multipliers_by_sector
+  source:
+    kind: table
+    identifier:
+    - japan
+    - multipliers_by_sector
+  fields:
+  - name: src_output
+    expression:
+      sql: '"output"'
+  - name: name
+    expression:
+      sql: '"name"'
+    dimension:
+      is_time: false
+  metrics:
+  - name: output
+    expression:
+      sql: sum(src_output)
+- name: japan__transactions
+  source:
+    kind: table
+    identifier:
+    - japan
+    - transactions
+  fields:
+  - name: src_value
+    expression:
+      sql: '"value"'
+  - name: row_name
+    expression:
+      sql: '"row_name"'
+    dimension:
+      is_time: false
+  - name: col_name
+    expression:
+      sql: '"col_name"'
+    dimension:
+      is_time: false
+  metrics:
+  - name: value
+    expression:
+      sql: sum(src_value)
+- name: oecd__multipliers_by_industry_annual
+  source:
+    kind: table
+    identifier:
+    - oecd
+    - multipliers_by_industry_annual
+  fields:
+  - name: src_output
+    expression:
+      sql: '"output"'
+  - name: src_value_added
+    expression:
+      sql: '"value_added"'
+  - name: industry
+    expression:
+      sql: '"industry"'
+    dimension:
+      is_time: false
+  - name: industry_name
+    expression:
+      sql: '"industry_name"'
+    dimension:
+      is_time: false
+  metrics:
+  - name: output
+    expression:
+      sql: sum(src_output)
+  - name: value_added
+    expression:
+      sql: sum(src_value_added)
+- name: oecd__transactions
+  source:
+    kind: table
+    identifier:
+    - oecd
+    - transactions
+  fields:
+  - name: src_value
+    expression:
+      sql: '"value"'
+  - name: row_item
+    expression:
+      sql: '"row_item"'
+    dimension:
+      is_time: false
+  - name: col_item
+    expression:
+      sql: '"col_item"'
+    dimension:
+      is_time: false
+  metrics:
+  - name: value
+    expression:
+      sql: sum(src_value)
+- name: prefecture__multipliers_by_sector
+  source:
+    kind: table
+    identifier:
+    - prefecture
+    - multipliers_by_sector
+  fields:
+  - name: src_output
+    expression:
+      sql: '"output"'
+  - name: name
+    expression:
+      sql: '"name"'
+    dimension:
+      is_time: false
+  metrics:
+  - name: output
+    expression:
+      sql: sum(src_output)
+- name: prefecture__transactions
+  source:
+    kind: table
+    identifier:
+    - prefecture
+    - transactions
+  fields:
+  - name: src_value
+    expression:
+      sql: '"value"'
+  - name: row_name
+    expression:
+      sql: '"row_name"'
+    dimension:
+      is_time: false
+  - name: col_name
+    expression:
+      sql: '"col_name"'
+    dimension:
+      is_time: false
+  metrics:
+  - name: value
+    expression:
+      sql: sum(src_value)
+- name: japan__input_coefficients
+  source:
+    kind: table
+    identifier:
+    - japan
+    - input_coefficients
+  fields:
+  - name: row_name
+    expression:
+      sql: '"row_name"'
+    dimension:
+      is_time: false
+  - name: col_name
+    expression:
+      sql: '"col_name"'
+    dimension:
+      is_time: false
+- name: japan__leontief_inverse_coefficients
+  source:
+    kind: table
+    identifier:
+    - japan
+    - leontief_inverse_coefficients
+  fields:
+  - name: row_name
+    expression:
+      sql: '"row_name"'
+    dimension:
+      is_time: false
+  - name: col_name
+    expression:
+      sql: '"col_name"'
+    dimension:
+      is_time: false
+- name: japan__sectors
+  source:
+    kind: table
+    identifier:
+    - japan
+    - sectors
+  fields:
+  - name: side
+    expression:
+      sql: '"side"'
+    dimension:
+      is_time: false
+  - name: name
+    expression:
+      sql: '"name"'
+    dimension:
+      is_time: false
+  - name: sector_type
+    expression:
+      sql: '"sector_type"'
+    dimension:
+      is_time: false
+- name: japan__tables
+  source:
+    kind: table
+    identifier:
+    - japan
+    - tables
+  fields:
+  - name: kind
+    expression:
+      sql: '"kind"'
+    dimension:
+      is_time: false
+  - name: price
+    expression:
+      sql: '"price"'
+    dimension:
+      is_time: false
+  - name: price_basis
+    expression:
+      sql: '"price_basis"'
+    dimension:
+      is_time: false
+  - name: classification
+    expression:
+      sql: '"classification"'
+    dimension:
+      is_time: false
+- name: prefecture__input_coefficients
+  source:
+    kind: table
+    identifier:
+    - prefecture
+    - input_coefficients
+  fields:
+  - name: row_name
+    expression:
+      sql: '"row_name"'
+    dimension:
+      is_time: false
+  - name: col_name
+    expression:
+      sql: '"col_name"'
+    dimension:
+      is_time: false
+- name: prefecture__leontief_inverse_coefficients
+  source:
+    kind: table
+    identifier:
+    - prefecture
+    - leontief_inverse_coefficients
+  fields:
+  - name: row_name
+    expression:
+      sql: '"row_name"'
+    dimension:
+      is_time: false
+  - name: col_name
+    expression:
+      sql: '"col_name"'
+    dimension:
+      is_time: false
+- name: prefecture__sectors
+  source:
+    kind: table
+    identifier:
+    - prefecture
+    - sectors
+  fields:
+  - name: side
+    expression:
+      sql: '"side"'
+    dimension:
+      is_time: false
+  - name: name
+    expression:
+      sql: '"name"'
+    dimension:
+      is_time: false
+  - name: sector_type
+    expression:
+      sql: '"sector_type"'
+    dimension:
+      is_time: false
+- name: prefecture__tables
+  source:
+    kind: table
+    identifier:
+    - prefecture
+    - tables
+  fields:
+  - name: prefecture
+    expression:
+      sql: '"prefecture"'
+    dimension:
+      is_time: false
+  - name: classification
+    expression:
+      sql: '"classification"'
+    dimension:
+      is_time: false
+  - name: license
+    expression:
+      sql: '"license"'
+    dimension:
+      is_time: false

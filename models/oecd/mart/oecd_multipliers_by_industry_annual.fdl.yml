@@ -34,12 +34,10 @@ columns:
     title:
       ja: 産業コード
       en: Industry code
-    dimension: categorical
   - name: industry_name
     title:
       ja: 産業名
       en: Industry name
-    dimension: categorical
   - name: output
     title:
       ja: 産出額
@@ -96,6 +94,3 @@ columns:
     description:
       ja: 値を読んだ ICIO の zip の sha256。source_files の sha256 を指す
       en: sha256 of the ICIO zip from which the value was read. Refers to sha256 in source_files
-metrics:
-  - {name: output, agg: sum, expr: output}
-  - {name: value_added, agg: sum, expr: value_added}

@@ -38,7 +38,6 @@ columns:
     description:
       ja: 産業コード、または TLS（純生産物税）・VA（付加価値）
       en: Industry code, or TLS (taxes less subsidies on products) or VA (value added)
-    dimension: categorical
   - name: col_area
     title:
       ja: 列の国・地域
@@ -53,7 +52,6 @@ columns:
     description:
       ja: 産業コード、または最終需要の項目（HFCE など）
       en: Industry code, or final demand item (HFCE, etc.)
-    dimension: categorical
   - name: value
     title:
       ja: 取引額
@@ -68,5 +66,3 @@ columns:
     description:
       ja: 値を読んだ ICIO の zip の sha256。source_files の sha256 を指す
       en: sha256 of the ICIO zip from which the value was read. Refers to sha256 in source_files
-metrics:
-  - {name: value, agg: sum, expr: value}

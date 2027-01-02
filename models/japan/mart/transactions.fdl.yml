@@ -30,7 +30,6 @@ columns:
     title:
       ja: 行部門名
       en: Row sector name
-    dimension: categorical
   - name: col_code
     title:
       ja: 列部門コード
@@ -39,7 +38,6 @@ columns:
     title:
       ja: 列部門名
       en: Column sector name
-    dimension: categorical
   - name: value
     title:
       ja: 金額
@@ -68,5 +66,3 @@ columns:
     description:
       ja: 値を読んだ Excel の行番号（1 始まり）。1999 年以前の延長表の統合分類は、内生部門の行が基本分類の複数の行の和なので NULL。最終需要・粗付加価値の行は元の行（内生部門の列は、その行の基本分類の列の和）
       en: Excel row number from which the value was read (starting at 1). For the integrated classification of the extended tables for 1999 and earlier, NULL because rows of the endogenous sectors are sums of multiple rows of the basic classification. Rows for final demand and gross value added are the original rows (columns of endogenous sectors are the sum of the basic classification columns of that row)
-metrics:
-  - {name: value, agg: sum, expr: value}
